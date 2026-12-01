@@ -2878,6 +2878,7 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
                 case "$k" in
                     (chpwd_functions|precmd_functions|preexec_functions|periodic_functions|zshaddhistory_functions|zshexit_functions|zsh_directory_name_functions)
                         continue
+                        ;;
                     (path|PATH|fpath|FPATH)
                         continue;
                         ;;
