@@ -72,9 +72,9 @@
 Zinit is a flexible and fast Zshell plugin manager that will allow you to install everything from GitHub and other
 sites. Its characteristics are:
 
-1. Zinit is currently the only plugin manager that provides Turbo mode, which yields **50-80% faster Zsh startup**
-   (i.e., the shell will start up to **5** times faster!). Check out a speed comparison with other popular plugin
-   managers [here](https://github.com/zdharma-continuum/pm-perf-test).
+1. Zinit is currently the only plugin manager that provides Turbo mode, which **cuts Zsh startup time by 50-80%**
+   (equivalent to **2-5 times faster startup**, depending on the configuration). Check out a speed comparison with
+   other popular plugin managers [here](https://github.com/zdharma-continuum/pm-perf-test).
 
 2. The plugin manager gives **reports** from plugin loadings describing what **aliases**, functions, **bindkeys**, Zle
    widgets, zstyles, **completions**, variables, `PATH` and `FPATH` elements a plugin has set up. This allows one to
