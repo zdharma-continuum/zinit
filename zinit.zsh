@@ -2933,7 +2933,7 @@ zinit() {
                             ICE[cloneonly]=""
                         }
 
-                        (( ___is_snippet )) && \
+                        (( ___is_snippet > 0 )) && \
                             local ___opt="${(k)OPTS[*]}" || \
                             local ___opt="${${ICE[light-mode]+light}:-${OPTS[(I)-b]:+light-b}}"
 
