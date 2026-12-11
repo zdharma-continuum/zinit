@@ -90,18 +90,6 @@ if [[ -z ${ZINIT[HOME_DIR]} ]]; then
     fi
 fi
 
-if [[ -z ${ZINIT[LIST_COMMAND]} ]]; then
-    if (( ${+commands[eza]} )); then
-        ZINIT[LIST_COMMAND]='eza --color=always --tree --icons -L3'
-    elif (( ${+commands[exa]} )); then
-        ZINIT[LIST_COMMAND]='exa --color=always --tree --icons -L3'
-    elif (( ${+commands[tree]} )); then
-        ZINIT[LIST_COMMAND]='tree -L 3 -C --charset utf-8'
-    else
-        ZINIT[LIST_COMMAND]='ls --tree'
-    fi
-fi
-
 ZINIT[ice-list]="\
 \!bash|\!csh|\!ksh|\!sh|\
 aliases|as|atclone|atdelete|atinit|atload|atpull|autoload|\
