@@ -796,7 +796,12 @@
   run $volta --version; assert $state equals 0
 }
 @test 'watchexec' { # Executes commands in response to file modifications
-  run zinit for @watchexec/watchexec; assert $state equals 0
+  # TEMPORARY, added 2026-12-11: watchexec v2.9.0 was published without
+  # binaries (watchexec/watchexec#1209), so until 2027-03-11 the test installs
+  # v2.8.0. After that date it uses the latest release again. Remove these
+  # lines and `$pin` once the latest release has binaries.
+  local -a pin; (( $(date +%Y%m%d) < 20270311 )) && pin=( ver'v2.8.0' )
+  run zinit $pin for @watchexec/watchexec; assert $state equals 0
   local watchexec="$ZBIN/watchexec"; assert "$watchexec" is_executable
   run "$watchexec" --version; assert $state equals 0
 }
