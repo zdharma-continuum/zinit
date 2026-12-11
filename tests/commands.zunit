@@ -140,3 +140,14 @@
   run +zi-log -n '{m} message'
   assert $output contains 'message'; assert $state equals 0
 }
+@test 'forget-completion: a context that begins with a dash, printed without colours' {
+  # Without a terminal the colour codes are empty, so the first key printed
+  # leads print's argument list; `-value-,…' must not be read as `print -v'.
+  (( ${+functions[.zinit-forget-completion]} )) || builtin source "${ZINIT[BIN_DIR]}/zinit-install.zsh"
+  ZINIT[col-info]='' ZINIT[col-obj]=''
+  typeset -gA _comps=( -value-,FOO,-default- _demo )
+  _demo() { :; }
+  run .zinit-forget-completion _demo
+  assert $output contains '-value-,FOO,-default-'
+  assert $state equals 0
+}
