@@ -759,7 +759,7 @@
   run "$tealdeer" --version; assert $state equals 0
 }
 @test 'tessera' { # The personal information dashboard for your terminal
-  run zinit lbin'!tessera* -> tessera' for wtfutil/wtf; assert $state equals 0
+  run zinit bpick'tessera*' lbin'!tessera* -> tessera' for wtfutil/wtf; assert $state equals 0
   local tessera="$ZBIN/tessera"; assert "$tessera" is_executable
   run $tessera --version; assert $state equals 0
 }
