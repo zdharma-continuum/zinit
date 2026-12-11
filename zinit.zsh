@@ -1472,8 +1472,6 @@ builtin setopt noaliases
 
     local id_as="${ICE[id-as]:-$url}"
 
-    .zinit-set-m-func set
-
     # Set up param'' objects (parameters).
     if [[ -n ${ICE[param]} ]] {
         .zinit-setup-params && local -x ${(Q)reply[@]}
@@ -1508,8 +1506,10 @@ builtin setopt noaliases
     # Download or copy the file.
     if [[ -n ${opts[(r)-f]} || $exists -eq 0 ]] {
         (( ${+functions[.zinit-download-snippet]} )) || builtin source "${ZINIT[BIN_DIR]}/zinit-install.zsh" || return 1
+        .zinit-set-m-func set
         .zinit-download-snippet "$save_url" "$url" "$id_as" "$local_dir" "$dirname" "$filename"
         retval=$?
+        .zinit-set-m-func unset
     }
 
     (( ${+ICE[cloneonly]} || retval )) && return 0
@@ -1671,7 +1671,6 @@ builtin setopt noaliases
     ZINIT[TIME_${ZINIT[TIME_INDEX]}_${id_as}]=$SECONDS
     ZINIT[AT_TIME_${ZINIT[TIME_INDEX]}_${id_as}]=$EPOCHREALTIME
 
-    .zinit-set-m-func unset
     return retval
 } # ]]]
 
@@ -1694,8 +1693,6 @@ builtin setopt noaliases
     } else {
         ICE[teleid]="$___user${${___user:#%}:+/}$___plugin"
     }
-
-    .zinit-set-m-func set
 
     local -a ___arr
     reply=(
@@ -1732,8 +1729,10 @@ builtin setopt noaliases
             zle && { builtin print; zle .reset-prompt; }
             return 1
         }
+        .zinit-set-m-func set
         .zinit-setup-plugin-dir "$___user" "$___plugin" "$___id_as" "$REPLY"
         local rc="$?"
+        .zinit-set-m-func unset
         if [[ "$rc" -ne 0 ]]; then
             zle && { builtin print; zle .reset-prompt; }
             return "$rc"
@@ -1773,9 +1772,6 @@ builtin setopt noaliases
                     "$___mode" "$___rst" "$___limit" ; ___retval=$?
     (( ${+ICE[notify]} == 1 )) && { [[ $___retval -eq 0 || -n ${(M)ICE[notify]#\!} ]] && { local msg; eval "msg=\"${ICE[notify]#\!}\""; +zinit-deploy-message @msg "$msg" } || +zinit-deploy-message @msg "notify: Plugin not loaded / loaded with problem, the return code: $___retval"; }
     (( ${+ICE[reset-prompt]} == 1 )) && +zinit-deploy-message @___rst
-
-    # Unset the `m` function.
-    .zinit-set-m-func unset
 
     # Mark no load is in progress.
     ZINIT[CUR_USR]= ZINIT[CUR_PLUGIN]= ZINIT[CUR_USPL2]=
