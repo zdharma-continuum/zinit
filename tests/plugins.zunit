@@ -58,7 +58,8 @@
   run "$neofetch" --version; assert $state equals 1; assert $output contains 'Neofetch'
 }
 @test 'neovim-make' {
-  run zinit make for @neovim/neovim; assert $state equals 0
+  GIT_CEILING_DIRECTORIES="$ZINIT[PLUGINS_DIR]/neovim---neovim/.deps/build/src" \
+    run zinit make for @neovim/neovim; assert $state equals 0
   local neovim="$ZBIN/nvim"; assert $neovim is_executable
   run "$neovim" --version; assert $state equals 0
 
