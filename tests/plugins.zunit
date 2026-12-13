@@ -58,9 +58,10 @@
   run "$neofetch" --version; assert $state equals 1; assert $output contains 'Neofetch'
 }
 @test 'neovim-make' {
-  # shortcut: master bundles libghostty-vt. Its build panics when neovim HEAD has the nightly tag.
-  # Unpin once upstream fixes it.
-  run zinit make ver'v0.13.0' for @neovim/neovim; assert $state equals 0
+  # libghostty-vt reads git tags from its build dir and panics on the neovim nightly tag.
+  # The ceiling stops git from finding the neovim checkout above it.
+  GIT_CEILING_DIRECTORIES="$ZINIT[PLUGINS_DIR]/neovim---neovim/.deps/build/src" \
+    run zinit make for @neovim/neovim; assert $state equals 0
   local neovim="$ZBIN/nvim"; assert $neovim is_executable
   run "$neovim" --version; assert $state equals 0
 
