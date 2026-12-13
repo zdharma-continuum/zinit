@@ -1858,6 +1858,23 @@ ziextract() {
     } else {
         REPLY="${execs[1]}"
     }
+
+    # Install app bundles where macOS expects them and keep a link in place.
+    if [[ $OSTYPE == darwin* ]] {
+        local app dest apps_dir=$HOME/Applications
+        local -a prev
+        for app ( *.app(N/^@) ) {
+            dest=$apps_dir/$app
+            prev=( ._backup/$app(N@:A) )
+            if [[ -e $dest && $dest:A != $prev[1] ]] {
+                +zi-log "{info}[{pre}ziextract{info}]{warn} Warning:{msg} {file}$dest{msg} exists and is not managed by zinit, keeping {obj}$app{msg} in place.{rst}"
+                continue
+            }
+            if command mkdir -p $apps_dir && command rm -rf $dest && command mv -f $app $dest && command ln -s $dest $app; then
+                (( OPTS[opt_-q,--quiet] )) || +zi-log "{info}[{pre}ziextract{info}]{rst} Installed {obj}$app{rst} to {file}$apps_dir{rst}."
+            fi
+        }
+    }
     return 0
 } # ]]]
 # FUNCTION: .zinit-extract [[[
