@@ -63,7 +63,7 @@ jobs:
 
       - name: "install homebrew"
         id: setup-homebrew
-        uses: Homebrew/actions/setup-homebrew@63a2d4d8d4193eab3e62b1b782ff3ab8408f5b29
+        uses: Homebrew/actions/setup-homebrew@0b16b605ebbe8881267b416ec353d8c56db035f2
 
       - name: "install ${{ runner.os }} dependencies"
         if: runner.os == 'Linux' && matrix.zunit_test == 'plugins'
