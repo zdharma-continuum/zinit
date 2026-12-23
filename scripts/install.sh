@@ -178,13 +178,20 @@ zinit_install() {
 
   echo_info "Installing ${COLOR_BOLD_CYAN}zinit${COLOR_RESET} to " \
     "${COLOR_BOLD_MAGENTA}${ZINIT_INSTALL_DIR}"
+  local clone_status
   {
     command git clone --progress --branch "$ZINIT_BRANCH" \
       "https://github.com/${ZINIT_REPO}" \
       "${ZINIT_REPO_DIR_NAME}" 2>&1 | {
       "${ZINIT_TMPDIR}/git-process-output.zsh" || cat
     }
+    clone_status=${PIPESTATUS[0]}
   } 2> /dev/null
+
+  if [ "$clone_status" -ne 0 ]; then
+    echo_error "Failed to clone Zinit to ${COLOR_BOLD_YELLOW}${ZINIT_INSTALL_DIR}"
+    return "$clone_status"
+  fi
 
   zinit_checkout_ref
 
@@ -312,7 +319,7 @@ if [ -d "${ZINIT_INSTALL_DIR}/.git" ]; then
   zinit_update
   ZINIT_UPDATE=1
 else
-  zinit_install
+  zinit_install || exit $?
 fi
 
 if [ -z "$NO_EDIT" ]; then
