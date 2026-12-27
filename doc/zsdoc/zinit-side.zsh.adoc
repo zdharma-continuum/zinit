@@ -1,285 +1,522 @@
-
-NAME
-
-zinit-side.zsh - a shell script
-
-Documentation automatically generated with `zshelldoc'
-
-== FUNCTIONS
- .zinit-any-colorify-as-uspl2
- .zinit-compute-ice
- .zinit-countdown
- .zinit-exists-physically
- .zinit-exists-physically-message
- .zinit-first
- .zinit-store-ices
- .zinit-two-paths
-
-=== DETAILS
-
-==== Script Body
-
-Has 1 line(s). No functions are called (may set up e.g. a hook, a Zle widget bound to a key, etc.).
-
-==== .zinit-any-colorify-as-uspl2
-
-____
- 
- Returns ANSI-colorified "user/plugin" string, from any supported
- plugin spec (user---plugin, user/plugin, user plugin, plugin).
- 
- $1 - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)
- $2 - plugin (only when $1 - i.e. user - given)
- 
- $REPLY - ANSI-colorified "user/plugin" string
-
-____
-
-Has 22 line(s). Calls functions:
-
- .zinit-any-colorify-as-uspl2
- |-- zinit.zsh/.zinit-any-to-pid
- `-- zinit.zsh/.zinit-any-to-user-plugin
-
-Called by:
-
- .zinit-exists-physically-message
- zinit-autoload.zsh/.zinit-clear-completions
- zinit-autoload.zsh/.zinit-compiled
- zinit-autoload.zsh/.zinit-create
- zinit-autoload.zsh/.zinit-exists-message
- zinit-autoload.zsh/.zinit-get-completion-owner-uspl2col
- zinit-autoload.zsh/.zinit-list-bindkeys
- zinit-autoload.zsh/.zinit-recently
- zinit-autoload.zsh/.zinit-search-completions
- zinit-autoload.zsh/.zinit-show-completions
- zinit-autoload.zsh/.zinit-show-times
- zinit-autoload.zsh/.zinit-unload
- zinit-autoload.zsh/.zinit-update-all-parallel
- zinit-autoload.zsh/.zinit-update-or-status-all
- zinit-autoload.zsh/.zinit-update-or-status
- zinit-install.zsh/.zinit-install-completions
- zinit-install.zsh/.zinit-setup-plugin-dir
- zinit.zsh/.zinit-formatter-pid
-
-==== .zinit-compute-ice
-
-____
- 
- Computes ICE array
- - input
- - static
- - saved
- taking priorities into account.
- Can also pack resulting ices into ZINIT_SICE (see $2).
- Returns filepath to snippet directory and optional snippet file name (only
- valid if ICE[svn] is not set).
- 
- $1 - URL (also plugin-spec)
- $2 - "pack" or "nopack" or "pack-nf" - packing means ICE
- wins with static ice; "pack-nf" means that disk-ices will
- be ignored (no-file?)
- $3 - name of output associative array, "ICE" is the default
- $4 - name of output string parameter, to hold path to directory ("local_dir")
- $5 - name of output string parameter, to hold filename ("filename")
- $6 - name of output string parameter, to hold is-snippet 0/1-bool ("is_snippet")
- 
- $REPLY - snippet directory filepath
-
-____
-
-Has 110 line(s). Calls functions:
-
- .zinit-compute-ice
- |-- .zinit-exists-physically-message
- |   |-- .zinit-any-colorify-as-uspl2
- |   |   |-- zinit.zsh/.zinit-any-to-pid
- |   |   `-- zinit.zsh/.zinit-any-to-user-plugin
- |   |-- .zinit-exists-physically
- |   |   `-- zinit.zsh/.zinit-any-to-user-plugin
- |   |-- zinit.zsh/+zi-log
- |   |-- zinit.zsh/.zinit-any-to-pid
- |   `-- zinit.zsh/.zinit-any-to-user-plugin
- |-- .zinit-two-paths
- |   |-- .zinit-first
- |   |   |-- zinit.zsh/.zinit-any-to-pid
- |   |   |-- zinit.zsh/.zinit-any-to-user-plugin
- |   |   |-- zinit.zsh/.zinit-find-other-matches
- |   |   `-- zinit.zsh/.zinit-get-object-path
- |   `-- zinit.zsh/.zinit-get-object-path
- |-- zinit.zsh/.zinit-any-to-user-plugin
- `-- zinit.zsh/.zinit-pack-ice
-
-Uses feature(s): _setopt_
-
-Called by:
-
- zinit-autoload.zsh/.zinit-compile-plugin
- zinit-autoload.zsh/.zinit-edit
- zinit-autoload.zsh/.zinit-recall
- zinit-autoload.zsh/.zinit-uncompile-plugin
- zinit-autoload.zsh/.zinit-update-or-status-snippet
- zinit-autoload.zsh/.zinit-update-or-status
-
-==== .zinit-countdown
-
-____
- 
- Displays a countdown 5...4... etc.
- 
- $REPLY - 1 if Ctrl-C is pressed, otherwise 0
-
-____
-
-Has 20 line(s). Calls functions:
-
- .zinit-countdown
- `-- zinit.zsh/+zi-log
-
-Uses feature(s): _trap_
-
-Called by:
-
- zinit-install.zsh/∞zinit-atclone-hook
- zinit-install.zsh/∞zinit-atpull-e-hook
- zinit-install.zsh/∞zinit-atpull-hook
-
-==== .zinit-exists-physically
-
-____
- 
- Checks if directory of given plugin exists in PLUGIN_DIR.
- 
- $1 - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)
- $2 - plugin (only when $1 - i.e. user - given)
-
-____
-
-Has 8 line(s). Calls functions:
-
- .zinit-exists-physically
- `-- zinit.zsh/.zinit-any-to-user-plugin
-
-Called by:
-
- .zinit-exists-physically-message
- zinit-autoload.zsh/.zinit-create
- zinit-autoload.zsh/.zinit-update-or-status
-
-==== .zinit-exists-physically-message
-
-____
- 
- Checks if directory of given plugin exists in PLUGIN_DIR, and outputs error
- message if it doesn't.
- 
- $1 - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)
- $2 - plugin (only when $1 - i.e. user - given)
-
-____
-
-Has 25 line(s). Calls functions:
-
- .zinit-exists-physically-message
- |-- .zinit-any-colorify-as-uspl2
- |   |-- zinit.zsh/.zinit-any-to-pid
- |   `-- zinit.zsh/.zinit-any-to-user-plugin
- |-- .zinit-exists-physically
- |   `-- zinit.zsh/.zinit-any-to-user-plugin
- |-- zinit.zsh/+zi-log
- |-- zinit.zsh/.zinit-any-to-pid
- `-- zinit.zsh/.zinit-any-to-user-plugin
-
-Uses feature(s): _setopt_
-
-Called by:
-
- .zinit-compute-ice
- zinit-autoload.zsh/.zinit-changes
- zinit-autoload.zsh/.zinit-glance
- zinit-autoload.zsh/.zinit-stress
- zinit-autoload.zsh/.zinit-update-or-status
- zinit-install.zsh/.zinit-install-completions
-
-==== .zinit-first
-
-____
- 
- Finds the main file of plugin. There are multiple file name formats, they are
- ordered in order starting from more correct ones, and matched.
- .zinit-load-plugin() has similar code parts and doesn't call .zinit-first() –
- for performance. Obscure matching is done in .zinit-find-other-matches, here
- and in .zinit-load(). Obscure = non-standard main-file naming convention.
- 
- $1 - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)
- $2 - plugin (only when $1 - i.e. user - given)
-
-____
-
-Has 20 line(s). Calls functions:
-
- .zinit-first
- |-- zinit.zsh/.zinit-any-to-pid
- |-- zinit.zsh/.zinit-any-to-user-plugin
- |-- zinit.zsh/.zinit-find-other-matches
- `-- zinit.zsh/.zinit-get-object-path
-
-Called by:
-
- .zinit-two-paths
- zinit-autoload.zsh/.zinit-compile-plugin
- zinit-autoload.zsh/.zinit-glance
- zinit-autoload.zsh/.zinit-stress
-
-==== .zinit-store-ices
-
-____
- 
- Saves ice mods in given hash onto disk.
- 
- $1 - directory where to create or delete files
- $2 - name of hash that holds values
- $3 - additional keys of hash to store, space separated
- $4 - additional keys of hash to store, empty-meaningful ices, space separated
- $5 – URL, if applicable
- $6 – mode, svn=1, 0=single file
-
-____
-
-Has 30 line(s). Doesn't call other functions.
-
-Called by:
-
- zinit-autoload.zsh/.zinit-update-or-status
- zinit-install.zsh/.zinit-download-snippet
- zinit-install.zsh/.zinit-setup-plugin-dir
-
-==== .zinit-two-paths
-
-____
- 
- Obtains a snippet URL without specification if it is an SVN URL (points to
- directory) or regular URL (points to file), returns 2 possible paths for
- further examination
- 
- $REPLY - two filepaths
-
-____
-
-Has 24 line(s). Calls functions:
-
- .zinit-two-paths
- |-- .zinit-first
- |   |-- zinit.zsh/.zinit-any-to-pid
- |   |-- zinit.zsh/.zinit-any-to-user-plugin
- |   |-- zinit.zsh/.zinit-find-other-matches
- |   `-- zinit.zsh/.zinit-get-object-path
- `-- zinit.zsh/.zinit-get-object-path
-
-Uses feature(s): _setopt_
-
-Called by:
-
- .zinit-compute-ice
- zinit-autoload.zsh/.zinit-update-or-status
+[[file:zinit-side.2e.zsh]]
+= pass:c[zinit-side.zsh]
+:table-caption!:
+
+
+ifndef::backend-manpage[]
+.Functions of pass:c[zinit-side.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.body.[Script body] |pass:c[Copyright (c) 2016-2020 Sebastian Gniazdowski and contributors] +
+pass:c[Copyright (c) 2021-2022 zdharma-continuum and contributors] |1
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-any-colorify-as-uspl2[``pass:c[.zinit-any-colorify-as-uspl2]``] |pass:c[Returns ANSI-colorified "user/plugin" string, from any supported plugin spec (user---plugin, user/plugin, user plugin, plugin).] |14
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-compute-ice[``pass:c[.zinit-compute-ice]``] |pass:c[Computes ICE array] |58
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-countdown[``pass:c[.zinit-countdown]``] |pass:c[Displays a countdown 5...4... etc.] |198
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically[``pass:c[.zinit-exists-physically]``] |pass:c[Checks if directory of given plugin exists in PLUGIN_DIR.] |225
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message[``pass:c[.zinit-exists-physically-message]``] |pass:c[Checks if directory of given plugin exists in PLUGIN_DIR, and outputs error message if it doesn't.] |241
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-first[``pass:c[.zinit-first]``] |pass:c[Finds the main file of plugin.] |277
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-store-ices[``pass:c[.zinit-store-ices]``] |pass:c[Saves ice mods in given hash onto disk.] |313
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-two-paths[``pass:c[.zinit-two-paths]``] |pass:c[Obtains a snippet URL without specification if it is an SVN URL (points to directory) or regular URL (points to file), returns 2 possible paths for further examination] |362
+|===
+endif::[]
+
+[[fn:zinit-side.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+pass:c[Copyright (c) 2016-2020 Sebastian Gniazdowski and contributors] +
+pass:c[Copyright (c) 2021-2022 zdharma-continuum and contributors]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[zinit-side.zsh]:1[[end:zinit-side.2e.zsh:.body.]]
+--
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-any-colorify-as-uspl2]]
+== pass:c[.zinit-any-colorify-as-uspl2]
+
+[%unbreakable]
+--
+....
+.zinit-any-colorify-as-uspl2 $1 $2
+....
+
+pass:c[Returns ANSI-colorified "user/plugin" string, from any supported plugin spec (user---plugin, user/plugin, user plugin, plugin).]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)] +
+``pass:c[$2]``pass:c[ - plugin (only when $1 - i.e. user - given)]
+Return::
+pass:c[result: ]``pass:c[REPLY]``pass:c[ (scalar)] +
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - ANSI-colorified "user/plugin" string (header comment)]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-pid[``pass:c[.zinit-any-to-pid]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit.zsh]:
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-pid[``pass:c[.zinit-formatter-pid]``] +
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-exists-message[``pass:c[.zinit-exists-message]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-get-completion-owner-uspl2col[``pass:c[.zinit-get-completion-owner-uspl2col]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-clear-completions[``pass:c[.zinit-clear-completions]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compiled[``pass:c[.zinit-compiled]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-create[``pass:c[.zinit-create]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-list-bindkeys[``pass:c[.zinit-list-bindkeys]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-recently[``pass:c[.zinit-recently]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-search-completions[``pass:c[.zinit-search-completions]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-completions[``pass:c[.zinit-show-completions]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-times[``pass:c[.zinit-show-times]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-unload[``pass:c[.zinit-unload]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-all-parallel[``pass:c[.zinit-update-all-parallel]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status-all[``pass:c[.zinit-update-or-status-all]``] +
+pass:c[zinit-install.zsh]:
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-setup-plugin-dir[``pass:c[.zinit-setup-plugin-dir]``],
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-install-completions[``pass:c[.zinit-install-completions]``] +
+pass:c[zinit-side.zsh]:
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message[``pass:c[.zinit-exists-physically-message]``]
+Notes::
+pass:c[left set by callee: ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-any-to-user-plugin]``pass:c[)]
+None:: explicit status, options
+Source:: pass:c[zinit-side.zsh]:14[[end:zinit-side.2e.zsh:.2e.zinit-any-colorify-as-uspl2]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-any-to-user-plugin (zinit.zsh)
+└─ .zinit-any-to-pid (zinit.zsh)
+   └─ .zinit-util-shands-path (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-compute-ice]]
+== pass:c[.zinit-compute-ice]
+
+[%unbreakable]
+--
+....
+.zinit-compute-ice $1 $2 [$3] [$4] [$5] [$6]
+....
+
+pass:c[Computes ICE array]
+
+[%hardbreaks]
+{nbsp}{nbsp}pass:c[- input]
+{nbsp}{nbsp}pass:c[- static]
+{nbsp}{nbsp}pass:c[- saved]
+pass:c[taking priorities into account.]
+pass:c[Can also pack resulting ices into ZINIT_SICE (see $2).]
+pass:c[Returns filepath to snippet directory and optional snippet file name (only]
+pass:c[valid if ICE[svn\] is not set).]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[___URL]``pass:c[ - URL (also plugin-spec)] +
+``pass:c[$2]``pass:c[ → ]``pass:c[___pack]``pass:c[ - "pack" or "nopack" or "pack-nf" - packing means ICE wins with static ice; "pack-nf" means that disk-ices will be ignored (no-file?)] +
+``pass:c[$3]``pass:c[ → ]``pass:c[___var_name1]``pass:c[ (default: ]``pass:c[ZINIT_ICE]``pass:c[) - name of output associative array, "ICE" is the default] +
+``pass:c[$4]``pass:c[ → ]``pass:c[___var_name2]``pass:c[ (default: ]``pass:c[local_dir]``pass:c[) - name of output string parameter, to hold path to directory ("local_dir")] +
+``pass:c[$5]``pass:c[ → ]``pass:c[___var_name3]``pass:c[ (default: ]``pass:c[filename]``pass:c[) - name of output string parameter, to hold filename ("filename")] +
+``pass:c[$6]``pass:c[ → ]``pass:c[___var_name4]``pass:c[ (default: ]``pass:c[is_snippet]``pass:c[) - name of output string parameter, to hold is-snippet 0/1-bool ("is_snippet")]
+Return::
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - snippet directory filepath (header comment)] +
+pass:c[sets the parameter named by: ]``pass:c[$3]``pass:c[ (array, or associative when the target is one; default name ]``pass:c[ZINIT_ICE]``pass:c[), ]``pass:c[$4]``pass:c[ (scalar; default name ]``pass:c[local_dir]``pass:c[), ]``pass:c[$5]``pass:c[ (scalar; default name ]``pass:c[filename]``pass:c[), ]``pass:c[$6]``pass:c[ (scalar; default name ]``pass:c[is_snippet]``pass:c[)] +
+pass:c[stdout: yes] +
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[0]``
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[typesetsilent]``pass:c[, ]``pass:c[warncreateglobal]`` +
+pass:c[unset: ]``pass:c[shortloops]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-two-paths[``pass:c[.zinit-two-paths]``],
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] (pass:c[zinit.zsh]),
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message[``pass:c[.zinit-exists-physically-message]``],
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-pack-ice[``pass:c[.zinit-pack-ice]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compile-plugin[``pass:c[.zinit-compile-plugin]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-uncompile-plugin[``pass:c[.zinit-uncompile-plugin]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-delete[``pass:c[.zinit-delete]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-edit[``pass:c[.zinit-edit]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-recall[``pass:c[.zinit-recall]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status-snippet[``pass:c[.zinit-update-or-status-snippet]``]
+Uses:: ``pass:c[setopt]``
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-two-paths]``pass:c[, ]``pass:c[.zinit-exists-physically-message]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-two-paths]``pass:c[, ]``pass:c[.zinit-any-to-user-plugin]``pass:c[, ]``pass:c[.zinit-exists-physically-message]``pass:c[)]
+Source:: pass:c[zinit-side.zsh]:58[[end:zinit-side.2e.zsh:.2e.zinit-compute-ice]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-two-paths
+│  ├─ .zinit-get-object-path (zinit.zsh)
+│  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+│  └─ .zinit-first
+│     ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│     ├─ .zinit-any-to-pid (zinit.zsh)
+│     │  └─ .zinit-util-shands-path (zinit.zsh)
+│     ├─ .zinit-get-object-path (zinit.zsh), see above
+│     └─ .zinit-find-other-matches (zinit.zsh)
+├─ .zinit-any-to-user-plugin (zinit.zsh)
+├─ .zinit-exists-physically-message
+│  ├─ .zinit-exists-physically
+│  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+│  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  ├─ .zinit-any-to-pid (zinit.zsh), see above
+│  ├─ .zinit-any-colorify-as-uspl2
+│  │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  └─ .zinit-any-to-pid (zinit.zsh), see above
+│  └─ +zi-log (zinit.zsh)
+│     └─ .zinit-main-message-formatter (zinit.zsh)
+└─ .zinit-pack-ice (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-countdown]]
+== pass:c[.zinit-countdown]
+
+[%unbreakable]
+--
+....
+.zinit-countdown $1
+....
+
+pass:c[Displays a countdown 5...4... etc.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[tpe]``
+Return::
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - 1 if Ctrl-C is pressed, otherwise 0 (header comment)] +
+pass:c[stdout: yes, via ]``pass:c[+zi-log]`` +
+pass:c[status: ]``pass:c[0]``
+Options::
+pass:c[emulate: ]``pass:c[emulate -L zsh]``pass:c[ (resets only the options that affect portability)] +
+pass:c[set: ]``pass:c[extendedglob]``pass:c[, ]``pass:c[xtrace]``pass:c[ (kept if on)] +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-install.zsh]:
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atclone-hook[``pass:c[∞zinit-atclone-hook]``],
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook[``pass:c[∞zinit-atpull-e-hook]``],
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-hook[``pass:c[∞zinit-atpull-hook]``]
+Uses:: ``pass:c[trap]``
+Source:: pass:c[zinit-side.zsh]:198[[end:zinit-side.2e.zsh:.2e.zinit-countdown]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.3.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ +zi-log (zinit.zsh)
+   └─ .zinit-main-message-formatter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-exists-physically]]
+== pass:c[.zinit-exists-physically]
+
+[%unbreakable]
+--
+....
+.zinit-exists-physically $1 $2
+....
+
+pass:c[Checks if directory of given plugin exists in PLUGIN_DIR.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)] +
+``pass:c[$2]``pass:c[ - plugin (only when $1 - i.e. user - given)]
+Return::
+pass:c[status: ]``pass:c[0]``pass:c[, ]``pass:c[1]``
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-create[``pass:c[.zinit-create]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``] +
+pass:c[zinit-side.zsh]:
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message[``pass:c[.zinit-exists-physically-message]``]
+Notes::
+pass:c[left set by callee: ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-any-to-user-plugin]``pass:c[)]
+None:: options
+Source:: pass:c[zinit-side.zsh]:225[[end:zinit-side.2e.zsh:.2e.zinit-exists-physically]]
+--
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message]]
+== pass:c[.zinit-exists-physically-message]
+
+[%unbreakable]
+--
+....
+.zinit-exists-physically-message $1 $2
+....
+
+pass:c[Checks if directory of given plugin exists in PLUGIN_DIR, and outputs error message if it doesn't.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)] +
+``pass:c[$2]``pass:c[ - plugin (only when $1 - i.e. user - given)]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]`` +
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[0]``
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[warncreateglobal]``pass:c[, ]``pass:c[typesetsilent]``pass:c[, ]``pass:c[rcquotes]`` +
+pass:c[unset: ]``pass:c[shortloops]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically[``pass:c[.zinit-exists-physically]``],
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-pid[``pass:c[.zinit-any-to-pid]``] (pass:c[zinit.zsh]),
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-any-colorify-as-uspl2[``pass:c[.zinit-any-colorify-as-uspl2]``],
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-changes[``pass:c[.zinit-changes]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-glance[``pass:c[.zinit-glance]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-stress[``pass:c[.zinit-stress]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``] +
+pass:c[zinit-install.zsh]:
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-install-completions[``pass:c[.zinit-install-completions]``] +
+pass:c[zinit-side.zsh]:
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-compute-ice[``pass:c[.zinit-compute-ice]``]
+Uses:: ``pass:c[setopt]``
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-any-to-pid]``pass:c[, ]``pass:c[.zinit-any-colorify-as-uspl2]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-exists-physically]``pass:c[, ]``pass:c[.zinit-any-to-user-plugin]``pass:c[, ]``pass:c[.zinit-any-colorify-as-uspl2]``pass:c[)]
+Source:: pass:c[zinit-side.zsh]:241[[end:zinit-side.2e.zsh:.2e.zinit-exists-physically-message]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.4.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-exists-physically
+│  └─ .zinit-any-to-user-plugin (zinit.zsh)
+├─ .zinit-any-to-user-plugin (zinit.zsh)
+├─ .zinit-any-to-pid (zinit.zsh)
+│  └─ .zinit-util-shands-path (zinit.zsh)
+├─ .zinit-any-colorify-as-uspl2
+│  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  └─ .zinit-any-to-pid (zinit.zsh), see above
+└─ +zi-log (zinit.zsh)
+   └─ .zinit-main-message-formatter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-first]]
+== pass:c[.zinit-first]
+
+[%unbreakable]
+--
+....
+.zinit-first $1 $2
+....
+
+pass:c[Finds the main file of plugin.]
+
+[%hardbreaks]
+pass:c[There are multiple file name formats, they are]
+pass:c[ordered in order starting from more correct ones, and matched.]
+pass:c[.zinit-load-plugin() has similar code parts and doesn't call .zinit-first() –]
+pass:c[for performance. Obscure matching is done in .zinit-find-other-matches, here]
+pass:c[and in .zinit-load(). Obscure = non-standard main-file naming convention.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ - plugin spec (4 formats: user---plugin, user/plugin, user, plugin)] +
+``pass:c[$2]``pass:c[ - plugin (only when $1 - i.e. user - given)]
+Return::
+pass:c[result: ]``pass:c[reply]``pass:c[ (array)] +
+pass:c[stdout: Unknown] +
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[0]``
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-pid[``pass:c[.zinit-any-to-pid]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-get-object-path[``pass:c[.zinit-get-object-path]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-find-other-matches[``pass:c[.zinit-find-other-matches]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compile-plugin[``pass:c[.zinit-compile-plugin]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-glance[``pass:c[.zinit-glance]``],
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-stress[``pass:c[.zinit-stress]``] +
+pass:c[zinit-side.zsh]:
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-two-paths[``pass:c[.zinit-two-paths]``]
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-any-to-pid]``pass:c[, ]``pass:c[.zinit-get-object-path]``pass:c[)] +
+pass:c[why stdout is Unknown: callee: ]``pass:c[.zinit-get-object-path]``
+None:: options
+Source:: pass:c[zinit-side.zsh]:277[[end:zinit-side.2e.zsh:.2e.zinit-first]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.5.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-any-to-user-plugin (zinit.zsh)
+├─ .zinit-any-to-pid (zinit.zsh)
+│  └─ .zinit-util-shands-path (zinit.zsh)
+├─ .zinit-get-object-path (zinit.zsh)
+│  └─ .zinit-any-to-user-plugin (zinit.zsh)
+└─ .zinit-find-other-matches (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-store-ices]]
+== pass:c[.zinit-store-ices]
+
+[%unbreakable]
+--
+....
+.zinit-store-ices $1 $2 $3 $4 $5 $6
+....
+
+pass:c[Saves ice mods in given hash onto disk.]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[___pfx]``pass:c[ - directory where to create or delete files] +
+``pass:c[$2]``pass:c[ → ]``pass:c[___ice_var]``pass:c[ - name of hash that holds values] +
+``pass:c[$3]``pass:c[ → ]``pass:c[___add_ices]``pass:c[ - additional keys of hash to store, space separated] +
+``pass:c[$4]``pass:c[ → ]``pass:c[___add_ices2]``pass:c[ - additional keys of hash to store, empty-meaningful ices, space separated] +
+``pass:c[$5]``pass:c[ → ]``pass:c[url]``pass:c[ - URL, if applicable] +
+``pass:c[$6]``pass:c[ → ]``pass:c[mode]``pass:c[ - mode, svn=1, 0=single file]
+Return::
+pass:c[stdout: Unknown]
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``] +
+pass:c[zinit-install.zsh]:
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-setup-plugin-dir[``pass:c[.zinit-setup-plugin-dir]``],
+xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-download-snippet[``pass:c[.zinit-download-snippet]``]
+Notes::
+pass:c[why stdout is Unknown: external command: ]``pass:c[mkdir]``pass:c[, ]``pass:c[rm]``
+None:: explicit status, options, calls
+Source:: pass:c[zinit-side.zsh]:313[[end:zinit-side.2e.zsh:.2e.zinit-store-ices]]
+--
+
+[[fn:zinit-side.2e.zsh:.2e.zinit-two-paths]]
+== pass:c[.zinit-two-paths]
+
+[%unbreakable]
+--
+....
+.zinit-two-paths $1
+....
+
+pass:c[Obtains a snippet URL without specification if it is an SVN URL (points to directory) or regular URL (points to file), returns 2 possible paths for further examination]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[url]``
+Return::
+pass:c[result: ]``pass:c[reply]``pass:c[ (array)] +
+pass:c[documented: ]``pass:c[$REPLY]``pass:c[ - two filepaths (header comment)] +
+pass:c[stdout: Unknown]
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[typesetsilent]``pass:c[, ]``pass:c[warncreateglobal]`` +
+pass:c[unset: ]``pass:c[shortloops]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-get-object-path[``pass:c[.zinit-get-object-path]``] (pass:c[zinit.zsh]),
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-first[``pass:c[.zinit-first]``]
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``] +
+pass:c[zinit-side.zsh]:
+xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-compute-ice[``pass:c[.zinit-compute-ice]``]
+Uses:: ``pass:c[setopt]``
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-get-object-path]``pass:c[, ]``pass:c[.zinit-first]``pass:c[)] +
+pass:c[why stdout is Unknown: callee: ]``pass:c[.zinit-get-object-path]``pass:c[, ]``pass:c[.zinit-first]``
+None:: explicit status
+Source:: pass:c[zinit-side.zsh]:362[[end:zinit-side.2e.zsh:.2e.zinit-two-paths]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-side.2e.zsh.6.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-get-object-path (zinit.zsh)
+│  └─ .zinit-any-to-user-plugin (zinit.zsh)
+└─ .zinit-first
+   ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   ├─ .zinit-any-to-pid (zinit.zsh)
+   │  └─ .zinit-util-shands-path (zinit.zsh)
+   ├─ .zinit-get-object-path (zinit.zsh), see above
+   └─ .zinit-find-other-matches (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
 
