@@ -1,22 +1,23 @@
 .EXPORT_ALL_VARIABLES:
 
 ZSH := $(shell command -v zsh 2> /dev/null)
-SRC := zinit{'','-additional','-autoload','-install','-side'}.zsh
-DOC_SRC := $(foreach wrd,$(SRC),../$(wrd))
+SRC := zinit.zsh zinit-additional.zsh zinit-autoload.zsh zinit-install.zsh zinit-side.zsh
+ZSD := zsd
 
 .PHONY: all clean container doc doc/container tags tags/emacs tags/vim test zwc
 
 clean:
-	rm -rf *.zwc doc/zsdoc/zinit{'','-additional','-autoload','-install','-side'}.zsh.adoc doc/zsdoc/data/
+	rm -rf *.zwc doc/zsdoc/*.adoc doc/zsdoc/data doc/zsdoc/html doc/zsdoc/man doc/zsdoc/zsdoc.pdf
 
 container:
 	docker build --tag=ghcr.io/zdharma-continuum/zinit:latest --file=docker/Dockerfile .
 
-doc: clean
-	cd doc; zsh -l -d -f -i -c "zsd -v --scomm --cignore '(\#*FUNCTION:[[:space:]][\:\∞\.\+\@\-a-zA-Z0-9]*[\[]*|}[[:space:]]\#[[:space:]][\]]*)' $(DOC_SRC)"
+# keep files, options and version in sync with .github/workflows/documentation.yaml
+doc:
+	cd doc && $(ZSD) --scomm --title 'Zinit code documentation' $(DOC_OPTS) --cignore '(\#*FUNCTION:[[:space:]][\:\∞\.\+\@\-a-zA-Z0-9]*[\[]*|}[[:space:]]\#[[:space:]][\]]*)' $(addprefix "$(CURDIR)"/,$(SRC))
 
-doc/container: container
-	./scripts/docker-run.sh --docs --debug
+doc/container: ZSD := docker run --rm --user "$$(id -u):$$(id -g)" -v "$(CURDIR):$(CURDIR)" -w "$(CURDIR)/doc" ghcr.io/zdharma-continuum/zshelldoc:2.0.0
+doc/container: doc
 
 # Run ctags to generate Emacs and Vim's format tag file.
 tags: tags/emacs tags/vim
