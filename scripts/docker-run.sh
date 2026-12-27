@@ -156,10 +156,6 @@ if [[ ${BASH_SOURCE[0]} == "${0}" ]]; then
         DEVEL=1
         shift
         ;;
-      --docs)
-        PRESET=docs
-        shift
-        ;;
       -i | --image)
         CONTAINER_IMAGE="$2"
         shift 2
@@ -214,26 +210,6 @@ if [[ ${BASH_SOURCE[0]} == "${0}" ]]; then
         "QUIET=1"
         "NOTHING_FANCY=1"
       )
-      ;;
-    docs)
-      # Mount root of the repo to /src
-      CONTAINER_VOLUMES+=(
-        "${GIT_ROOT_DIR}:/src"
-      )
-      CONTAINER_ENV+=(
-        "QUIET=1"
-        "NOTHING_FANCY=1"
-        "LC_ALL=en_US.UTF-8"
-      )
-      CONTAINER_WORKDIR=/src
-      # shellcheck disable=2016
-      INIT_CONFIG_VAL='zinit nocompile make'\''prefix=$ZPFX all install'\'' for zdharma-continuum/zshelldoc'
-      # shellcheck disable=2016
-      CMD=(zsh -ilsc
-        'sudo chown -R "$(id -u):$(id -g)" /src &&
-         @zinit-scheduler burst &&
-         sudo apk add tree &&
-         make -C /src doc')
       ;;
   esac
 

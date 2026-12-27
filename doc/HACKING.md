@@ -11,23 +11,23 @@
 doctoc --github README.md
 ```
 
-### Update asciidoc and/or zshelldoc
+### Update the code documentation
 
 > [!IMPORTANT]
-> Make sure you have [docker](https://www.docker.com/) or [podman](https://podman.io/) installed.
+> Make sure you have [docker](https://www.docker.com/) installed.
 
-1. From the root of the repo, run:
+From the root of the repo, run:
 
 ```zsh
-make doc-container
+make doc/container
 ```
 
-If, for some reason, you want to build the zshelldocs or the PDF manually, you'll need:
+The command runs [zshelldoc](https://github.com/zdharma-continuum/zshelldoc) in Docker and writes `doc/zsdoc/*.adoc`. You
+don't have to commit these files. When `zinit*.zsh` changes on `main`, CI regenerates and commits them.
 
-1. Patience, zsd is very finicky about locales. You have been warned.
-2. [zshelldoc (zsd)](https://github.com/zdharma-continuum/zshelldoc)
-3. [asciidoc](https://asciidoc.org/)
-4. `make doc`
+If zshelldoc is installed, `make doc` writes the same files without Docker.
+
+To build HTML pages, man pages or a PDF, see [doc/zsdoc/README.md](zsdoc/README.md#html-pages-man-pages-and-pdf).
 
 ### Generate the manpage (doc/zinit.1)
 
