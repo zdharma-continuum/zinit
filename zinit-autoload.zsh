@@ -1742,6 +1742,17 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
         builtin print "Download from: http://mama.indstate.edu/users/ice/tree/"
         builtin print "It is also available probably in all distributions and Homebrew, as package \`tree'"
     }
+    if [[ -z ${ZINIT[LIST_COMMAND]} ]]; then
+        if (( ${+commands[eza]} )); then
+            ZINIT[LIST_COMMAND]='eza --color=always --tree --icons -L3'
+        elif (( ${+commands[exa]} )); then
+            ZINIT[LIST_COMMAND]='exa --color=always --tree --icons -L3'
+        elif (( ${+commands[tree]} )); then
+            ZINIT[LIST_COMMAND]='tree -L 3 -C --charset utf-8'
+        else
+            ZINIT[LIST_COMMAND]='ls --tree'
+        fi
+    fi
     (
         setopt localoptions extendedglob nokshglob noksharrays
         builtin cd -q "${ZINIT[SNIPPETS_DIR]}"

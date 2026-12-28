@@ -373,4 +373,15 @@
   assert $? equals 0
 }
 
+@test 'atclone exposes m helper and cloneonly does not leak it' {
+  local m_out="$zi_test_dir/m-helper.out" rc=0
+  zinit as"null" id-as"test/m-cloneonly" cloneonly \
+    atclone"m 'hello-m' > $m_out" for zdharma-continuum/null || rc=$?
+  assert "$rc" equals 0
+
+  assert "$m_out" is_file
+  assert "$(<$m_out)" contains "hello-m"
+  assert "${+functions[m]}" equals 0
+}
+
 # vim:ft=zsh:sw=2:sts=2:et:foldmarker=\ {,}:foldmethod=marker
