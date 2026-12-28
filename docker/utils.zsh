@@ -40,7 +40,7 @@ zinit::setup-annexes-extra() {
 
 zinit::install-zshelldoc() {
   zinit light-mode \
-    make"PREFIX=$ZPFX install" \
+    make"prefix=$ZPFX all install" \
     for zdharma-continuum/zshelldoc
 }
 

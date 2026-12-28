@@ -1,185 +1,686 @@
-
-NAME
-
-zinit-additional.zsh - a shell script
-
-Documentation automatically generated with `zshelldoc'
-
-== FUNCTIONS
- +zinit-debug
- .zinit-debug-clear
- .zinit-debug-report
- .zinit-debug-revert
- .zinit-debug-start
- .zinit-debug-status
- .zinit-debug-stop
- .zinit-service
- .zinit-wrap-track-functions
- :zinit-tmp-subst-source
-
-=== DETAILS
-
-==== Script Body
-
-Has 1 line(s). No functions are called (may set up e.g. a hook, a Zle widget bound to a key, etc.).
-
-==== +zinit-debug
-
-____
- 
- Debug command entry point
-
-____
-
-Has 35 line(s). Doesn't call other functions.
-
-Uses feature(s): _setopt_, _zmodload_, _zparseopts_
-
-Called by:
-
- zinit.zsh/zinit
-
-==== .zinit-debug-clear
-
-____
- 
- Clear latest debug report
-
-____
-
-Has 7 line(s). Calls functions:
-
- .zinit-debug-clear
- |-- zinit-autoload.zsh/.zinit-clear-report-for
- `-- zinit.zsh/+zi-log
-
-Called by:
-
- zinit-autoload.zsh/.zinit-unload
-
-==== .zinit-debug-report
-
-____
- 
- Displays debug report (data recorded in interactive session).
-
-____
-
-Has 6 line(s). Calls functions:
-
- .zinit-debug-report
- |-- zinit-autoload.zsh/.zinit-show-report
- `-- zinit.zsh/+zi-log
-
-Uses feature(s): _source_
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-debug-revert
-
-____
- 
- Revert changes made during debug mode
-
-____
-
-Has 7 line(s). Calls functions:
-
- .zinit-debug-revert
- |-- zinit-autoload.zsh/.zinit-unload
- `-- zinit.zsh/+zi-log
-
-Uses feature(s): _source_
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-debug-start
-
-____
- 
- Start debug mode
-
-____
-
-Has 13 line(s). Calls functions:
-
- .zinit-debug-start
- |-- zinit.zsh/+zi-log
- |-- zinit.zsh/.zinit-diff
- `-- zinit.zsh/.zinit-tmp-subst-on
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-debug-status
-
-____
- 
- Revert changes made during debug mode
-
-____
-
-Has 2 line(s). Calls functions:
-
- .zinit-debug-status
- `-- zinit.zsh/+zi-log
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-debug-stop
-
-____
- 
- Stop debug mode
-
-____
-
-Has 14 line(s). Calls functions:
-
- .zinit-debug-stop
- |-- zinit.zsh/+zi-log
- |-- zinit.zsh/.zinit-diff
- `-- zinit.zsh/.zinit-tmp-subst-off
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-service
-
-____
- 
- Handles given service, i.e. obtains lock, runs it, or waits if no lock
- 
- $1 - type "p" or "s" (plugin or snippet)
- $2 - mode - for plugin (light or load)
- $3 - id - URL or plugin ID or alias name (from id-as'')
-
-____
-
-Has 37 line(s). Calls functions:
-
- .zinit-service
- |-- zinit.zsh/.zinit-load
- `-- zinit.zsh/.zinit-load-snippet
-
-Uses feature(s): _kill_, _read_, _setopt_
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== .zinit-wrap-track-functions
-
-Has 19 line(s). Doesn't call other functions.
-
-Uses feature(s): _eval_
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
-
-==== :zinit-tmp-subst-source
-
-Has 25 line(s). Calls functions:
-
- :zinit-tmp-subst-source
- `-- zinit.zsh/+zi-log
-
-Uses feature(s): _eval_
-
-Not called by script or any function (may be e.g. a hook, a Zle widget, etc.).
+[[file:zinit-additional.2e.zsh]]
+= pass:c[zinit-additional.zsh]
+:table-caption!:
+
+
+ifndef::backend-manpage[]
+.Functions of pass:c[zinit-additional.zsh] in source order
+[cols="5,9,>1",options="header"]
+|===
+|Function |Summary |Line
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.body.[Script body] |pass:c[Copyright (c) 2016-2020 Sebastian Gniazdowski and contributors.] |1
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.3a.zinit-tmp-subst-source[``pass:c[:zinit-tmp-subst-source]``] | |5
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-service[``pass:c[.zinit-service]``] |pass:c[Handles given service, i.e. obtains lock, runs it, or waits if no lock] |40
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions[``pass:c[.zinit-wrap-track-functions]``] | |80
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions.gen.1[``pass:c[$f]``] |Generated at run time by eval inside ``pass:c[.zinit-wrap-track-functions]`` |87
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-clear[``pass:c[.zinit-debug-clear]``] |pass:c[Clear latest debug report] |108
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-report[``pass:c[.zinit-debug-report]``] |pass:c[Displays debug report (data recorded in interactive session).] |119
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-revert[``pass:c[.zinit-debug-revert]``] |pass:c[Revert changes made during debug mode] |129
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-start[``pass:c[.zinit-debug-start]``] |pass:c[Start debug mode] |140
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-status[``pass:c[.zinit-debug-status]``] |pass:c[Revert changes made during debug mode] |157
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-stop[``pass:c[.zinit-debug-stop]``] |pass:c[Stop debug mode] |163
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``] |pass:c[Debug command entry point] |181
+|===
+endif::[]
+
+[[fn:zinit-additional.2e.zsh:.body.]]
+== Script body
+
+[%unbreakable]
+--
+pass:c[Copyright (c) 2016-2020 Sebastian Gniazdowski and contributors.]
+
+[horizontal]
+None:: arguments, explicit status, options, calls, callers
+Source:: pass:c[zinit-additional.zsh]:1[[end:zinit-additional.2e.zsh:.body.]]
+--
+
+[[fn:zinit-additional.2e.zsh:.3a.zinit-tmp-subst-source]]
+== pass:c[:zinit-tmp-subst-source]
+
+[%unbreakable]
+--
+....
+:zinit-tmp-subst-source $1
+....
+
+[horizontal]
+Arguments::
+``pass:c[$1]`` +
+pass:c[Unknown (eval runs a string built at run time)]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]``
+Options::
+pass:c[in anonymous function: ]``pass:c[emulate -LR zsh]``pass:c[; set ]``pass:c[extendedglob]``pass:c[, ]``pass:c[interactivecomments]``pass:c[, ]``pass:c[xtrace]``pass:c[ (kept if on); local to it]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh]) +
+Unknown callee: the command word ``pass:c[$___data]`` is computed at run time
+Uses:: ``pass:c[eval]``
+None:: header comment, explicit status, callers
+Source:: pass:c[zinit-additional.zsh]:5[[end:zinit-additional.2e.zsh:.3a.zinit-tmp-subst-source]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.1.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ +zi-log (zinit.zsh)
+   └─ .zinit-main-message-formatter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-service]]
+== pass:c[.zinit-service]
+
+[%unbreakable]
+--
+....
+.zinit-service $1 $2 $3
+....
+
+pass:c[Handles given service, i.e. obtains lock, runs it, or waits if no lock]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[___tpe]``pass:c[ - type "p" or "s" (plugin or snippet)] +
+``pass:c[$2]``pass:c[ → ]``pass:c[___mode]``pass:c[ - mode - for plugin (light or load)] +
+``pass:c[$3]``pass:c[ → ]``pass:c[___id]``pass:c[ - id - URL or plugin ID or alias name (from id-as'')]
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[warncreateglobal]``pass:c[, ]``pass:c[typesetsilent]`` +
+pass:c[unset: ]``pass:c[shortloops]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load[``pass:c[.zinit-load]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load-snippet[``pass:c[.zinit-load-snippet]``] (pass:c[zinit.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``]
+Uses:: ``pass:c[kill]``, ``pass:c[read]``, ``pass:c[setopt]``
+Notes::
+pass:c[sets: ]``pass:c[ZSRV_WORK_DIR]``pass:c[ (scalar), ]``pass:c[ZSRV_ID]``pass:c[ (scalar)]
+None:: explicit status, direct callers
+Source:: pass:c[zinit-additional.zsh]:40[[end:zinit-additional.2e.zsh:.2e.zinit-service]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.2.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-load (zinit.zsh)
+│  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  ├─ .zinit-set-m-func (zinit.zsh)
+│  │  └─ +zi-log (zinit.zsh)
+│  │     └─ .zinit-main-message-formatter (zinit.zsh)
+│  ├─ .zinit-get-package (zinit-install.zsh)
+│  │  ├─ .zinit-jq-check (zinit-install.zsh)
+│  │  │  └─ +zi-log (zinit.zsh), see above
+│  │  ├─ .zinit-download-file-stdout (zinit-install.zsh)
+│  │  │  ├─ .zinit-single-line (zinit-install.zsh)
+│  │  │  ├─ +zi-log (zinit.zsh), see above
+│  │  │  └─ .zinit-download-file-stdout (zinit-install.zsh), see above
+│  │  ├─ +zi-log (zinit.zsh), see above
+│  │  ├─ .zinit-json-get-value (zinit-install.zsh)
+│  │  │  └─ .zinit-jq-check (zinit-install.zsh), see above
+│  │  ├─ .zinit-json-to-array (zinit-install.zsh)
+│  │  │  └─ .zinit-jq-check (zinit-install.zsh), see above
+│  │  ├─ @zinit-substitute (zinit.zsh)
+│  │  └─ ziextract (zinit-install.zsh)
+│  │     ├─ +zi-log (zinit.zsh), see above
+│  │     ├─ ziextract (zinit-install.zsh), see above
+│  │     └─ .zinit-extract-wrapper (zinit-install.zsh)
+│  │        └─ +zi-log (zinit.zsh), see above
+│  ├─ .zinit-load-snippet (zinit.zsh)
+│  │  ├─ +zi-log (zinit.zsh), see above
+│  │  ├─ .zinit-set-m-func (zinit.zsh), see above
+│  │  ├─ .zinit-setup-params (zinit.zsh)
+│  │  ├─ .zinit-pack-ice (zinit.zsh)
+│  │  ├─ .zinit-get-object-path (zinit.zsh)
+│  │  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  ├─ .zinit-download-snippet (zinit-install.zsh)
+│  │  │  ├─ +zi-log (zinit.zsh), see above
+│  │  │  ├─ .zinit-cd-quiet (zinit.zsh)
+│  │  │  ├─ .zinit-mirror-using-svn (zinit-install.zsh)
+│  │  │  │  └─ .zinit-cd-quiet (zinit.zsh)
+│  │  │  ├─ .zinit-get-url-mtime (zinit-install.zsh)
+│  │  │  ├─ .zinit-download-file-stdout (zinit-install.zsh), see above
+│  │  │  ├─ is-at-least (zinit.zsh)
+│  │  │  ├─ .zinit-store-ices (zinit-side.zsh)
+│  │  │  └─ .zinit-install-completions (zinit-install.zsh)
+│  │  │     ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  │     ├─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh)
+│  │  │     │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  │     │  └─ .zinit-any-to-pid (zinit.zsh)
+│  │  │     │     └─ .zinit-util-shands-path (zinit.zsh)
+│  │  │     ├─ .zinit-exists-physically-message (zinit-side.zsh)
+│  │  │     │  ├─ .zinit-exists-physically (zinit-side.zsh)
+│  │  │     │  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  │     │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  │     │  ├─ .zinit-any-to-pid (zinit.zsh), see above
+│  │  │     │  ├─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh), see above
+│  │  │     │  └─ +zi-log (zinit.zsh), see above
+│  │  │     ├─ .zinit-forget-completion (zinit-install.zsh)
+│  │  │     ├─ +zi-log (zinit.zsh), see above
+│  │  │     └─ .zinit-compinit (zinit-install.zsh)
+│  │  │        ├─ .zinit-forget-completion (zinit-install.zsh)
+│  │  │        ├─ +zi-log (zinit.zsh), see above
+│  │  │        └─ compinit (zinit-install.zsh)
+│  │  ├─ .zinit-cd-quiet (zinit.zsh)
+│  │  ├─ .zinit-restore-dir (zinit.zsh)
+│  │  ├─ .zinit-find-other-matches (zinit.zsh)
+│  │  ├─ .zinit-add-report (zinit.zsh)
+│  │  └─ +zinit-deploy-message (zinit.zsh)
+│  ├─ .zinit-setup-plugin-dir (zinit-install.zsh)
+│  │  ├─ .zinit-get-object-path (zinit.zsh), see above
+│  │  ├─ +zi-log (zinit.zsh), see above
+│  │  ├─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh), see above
+│  │  ├─ .zinit-download-file-stdout (zinit-install.zsh), see above
+│  │  ├─ .zinit-get-latest-gh-r-url-part (zinit-install.zsh)
+│  │  │  ├─ .zi::get-architecture (zinit-install.zsh)
+│  │  │  │  └─ +zi-log (zinit.zsh), see above
+│  │  │  ├─ .zinit-download-file-stdout (zinit-install.zsh), see above
+│  │  │  └─ +zi-log (zinit.zsh), see above
+│  │  ├─ .zinit-cd-quiet (zinit.zsh)
+│  │  ├─ ziextract (zinit-install.zsh), see above
+│  │  ├─ .zinit-get-cygwin-package (zinit-install.zsh)
+│  │  │  ├─ +zi-log (zinit.zsh), see above
+│  │  │  └─ .zinit-download-file-stdout (zinit-install.zsh), see above
+│  │  ├─ :zinit-git-clone (zinit-install.zsh)
+│  │  ├─ .zinit-store-ices (zinit-side.zsh)
+│  │  └─ .zinit-install-completions (zinit-install.zsh), see above
+│  ├─ .zinit-pack-ice (zinit.zsh)
+│  ├─ .zinit-register-plugin (zinit.zsh)
+│  │  └─ +zi-log (zinit.zsh), see above
+│  ├─ .zinit-setup-params (zinit.zsh)
+│  ├─ .zinit-cd-quiet (zinit.zsh)
+│  ├─ .zinit-restore-dir (zinit.zsh)
+│  ├─ .zinit-load-plugin (zinit.zsh)
+│  │  ├─ :zinit-tmp-subst-autoload (zinit.zsh)
+│  │  │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+│  │  │  ├─ .zinit-add-report (zinit.zsh)
+│  │  │  ├─ +zi-log (zinit.zsh), see above
+│  │  │  └─ is-at-least (zinit.zsh)
+│  │  ├─ .zinit-diff-env (zinit.zsh)
+│  │  ├─ .zinit-add-report (zinit.zsh)
+│  │  ├─ .zinit-cd-quiet (zinit.zsh)
+│  │  ├─ .zinit-restore-dir (zinit.zsh)
+│  │  ├─ .zinit-find-other-matches (zinit.zsh)
+│  │  ├─ .zinit-diff (zinit.zsh)
+│  │  │  ├─ .zinit-diff-functions (zinit.zsh)
+│  │  │  ├─ .zinit-diff-options (zinit.zsh)
+│  │  │  ├─ .zinit-diff-env (zinit.zsh)
+│  │  │  └─ .zinit-diff-parameter (zinit.zsh)
+│  │  ├─ .zinit-tmp-subst-on (zinit.zsh)
+│  │  └─ .zinit-tmp-subst-off (zinit.zsh)
+│  └─ +zinit-deploy-message (zinit.zsh)
+└─ .zinit-load-snippet (zinit.zsh), see above
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions]]
+== pass:c[.zinit-wrap-track-functions]
+
+[%unbreakable]
+--
+....
+.zinit-wrap-track-functions $1 $2 $3
+....
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[user]`` +
+``pass:c[$2]``pass:c[ → ]``pass:c[plugin]`` +
+``pass:c[$3]``pass:c[ → ]``pass:c[id_as]``
+Return::
+pass:c[stdout: Unknown]
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``]
+Uses:: ``pass:c[eval]``
+Notes::
+pass:c[sets: ]``pass:c[functions]``pass:c[ (associative)] +
+pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
+None:: header comment, explicit status, options, calls, direct callers
+Source:: pass:c[zinit-additional.zsh]:80[[end:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions]]
+--
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions.gen.1]]
+== pass:c[$f]
+
+[%unbreakable]
+--
+....
+$f "$@"
+....
+
+Generated at run time by eval inside ``pass:c[.zinit-wrap-track-functions]``
+
+[horizontal]
+Arguments::
+``pass:c[$@]``
+Return::
+pass:c[stdout: Unknown]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-add-report[``pass:c[.zinit-add-report]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff[``pass:c[.zinit-diff]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-on[``pass:c[.zinit-tmp-subst-on]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-off[``pass:c[.zinit-tmp-subst-off]``] (pass:c[zinit.zsh]) +
+Unknown callee: the command word ``pass:c[${f}]`` is computed at run time
+Notes::
+pass:c[sets: ]``pass:c[ZINIT]``pass:c[ (associative), ]``pass:c[functions]``pass:c[ (associative)] +
+pass:c[why stdout is Unknown: run-time command word: ]``pass:c[${f}]``pass:c[; callee: ]``pass:c[.zinit-add-report]``pass:c[, ]``pass:c[.zinit-tmp-subst-on]``
+None:: explicit status, options, callers
+Source:: pass:c[zinit-additional.zsh]:87[[end:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions.gen.1]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.3.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-add-report (zinit.zsh)
+├─ .zinit-diff (zinit.zsh)
+│  ├─ .zinit-diff-functions (zinit.zsh)
+│  ├─ .zinit-diff-options (zinit.zsh)
+│  ├─ .zinit-diff-env (zinit.zsh)
+│  └─ .zinit-diff-parameter (zinit.zsh)
+├─ .zinit-tmp-subst-on (zinit.zsh)
+└─ .zinit-tmp-subst-off (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-clear]]
+== pass:c[.zinit-debug-clear]
+
+[%unbreakable]
+--
+pass:c[Clear latest debug report]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]`` +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Calls::
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-clear-report-for[``pass:c[.zinit-clear-report-for]``] (pass:c[zinit-autoload.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh])
+Called by::
+pass:c[zinit-autoload.zsh]:
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-unload[``pass:c[.zinit-unload]``]
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-clear-report-for]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-clear-report-for]``pass:c[)]
+None:: arguments, options
+Source:: pass:c[zinit-additional.zsh]:108[[end:zinit-additional.2e.zsh:.2e.zinit-debug-clear]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.4.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ .zinit-clear-report-for (zinit-autoload.zsh)
+│  └─ .zinit-any-to-uspl2 (zinit-autoload.zsh)
+│     └─ .zinit-any-to-user-plugin (zinit.zsh)
+└─ +zi-log (zinit.zsh)
+   └─ .zinit-main-message-formatter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-report]]
+== pass:c[.zinit-debug-report]
+
+[%unbreakable]
+--
+pass:c[Displays debug report (data recorded in interactive session).]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]``pass:c[, ]``pass:c[.zinit-show-report]`` +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh]),
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-report[``pass:c[.zinit-show-report]``] (pass:c[zinit-autoload.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] +
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+Uses:: ``pass:c[source]``
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-show-report]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-show-report]``pass:c[)]
+None:: arguments, options, direct callers
+Source:: pass:c[zinit-additional.zsh]:119[[end:zinit-additional.2e.zsh:.2e.zinit-debug-report]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.5.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ +zi-log (zinit.zsh)
+│  └─ .zinit-main-message-formatter (zinit.zsh)
+└─ .zinit-show-report (zinit-autoload.zsh)
+   ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   ├─ .zinit-exists-message (zinit-autoload.zsh)
+   │  ├─ .zinit-any-to-uspl2 (zinit-autoload.zsh)
+   │  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+   │  └─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh)
+   │     ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   │     └─ .zinit-any-to-pid (zinit.zsh)
+   │        └─ .zinit-util-shands-path (zinit.zsh)
+   ├─ .zinit-diff-functions-compute (zinit-autoload.zsh)
+   ├─ .zinit-format-functions (zinit-autoload.zsh)
+   ├─ .zinit-diff-options-compute (zinit-autoload.zsh)
+   ├─ .zinit-format-options (zinit-autoload.zsh)
+   │  ├─ .zinit-save-set-extendedglob (zinit-autoload.zsh)
+   │  └─ .zinit-restore-extendedglob (zinit-autoload.zsh)
+   ├─ .zinit-diff-env-compute (zinit-autoload.zsh)
+   ├─ .zinit-format-env (zinit-autoload.zsh)
+   ├─ .zinit-diff-parameter-compute (zinit-autoload.zsh)
+   ├─ .zinit-format-parameter (zinit-autoload.zsh)
+   ├─ .zinit-find-completions-of-plugin (zinit-autoload.zsh)
+   │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+   ├─ .zinit-check-which-completions-are-installed (zinit-autoload.zsh)
+   └─ .zinit-check-which-completions-are-enabled (zinit-autoload.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-revert]]
+== pass:c[.zinit-debug-revert]
+
+[%unbreakable]
+--
+pass:c[Revert changes made during debug mode]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]``pass:c[, ]``pass:c[.zinit-unload]`` +
+pass:c[status: ]``pass:c[1]``pass:c[; status of the last command when no return runs]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh]),
+xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-unload[``pass:c[.zinit-unload]``] (pass:c[zinit-autoload.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] +
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+Uses:: ``pass:c[source]``
+Notes::
+pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-unload]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-unload]``pass:c[)]
+None:: arguments, options, direct callers
+Source:: pass:c[zinit-additional.zsh]:129[[end:zinit-additional.2e.zsh:.2e.zinit-debug-revert]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.6.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ +zi-log (zinit.zsh)
+│  └─ .zinit-main-message-formatter (zinit.zsh)
+└─ .zinit-unload (zinit-autoload.zsh)
+   ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   ├─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh)
+   │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   │  └─ .zinit-any-to-pid (zinit.zsh)
+   │     └─ .zinit-util-shands-path (zinit.zsh)
+   ├─ +zi-log (zinit.zsh), see above
+   ├─ .zinit-exists-message (zinit-autoload.zsh)
+   │  ├─ .zinit-any-to-uspl2 (zinit-autoload.zsh)
+   │  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+   │  └─ .zinit-any-colorify-as-uspl2 (zinit-side.zsh), see above
+   ├─ .zinit-show-report (zinit-autoload.zsh)
+   │  ├─ .zinit-any-to-user-plugin (zinit.zsh)
+   │  ├─ .zinit-exists-message (zinit-autoload.zsh), see above
+   │  ├─ .zinit-diff-functions-compute (zinit-autoload.zsh)
+   │  ├─ .zinit-format-functions (zinit-autoload.zsh)
+   │  ├─ .zinit-diff-options-compute (zinit-autoload.zsh)
+   │  ├─ .zinit-format-options (zinit-autoload.zsh)
+   │  │  ├─ .zinit-save-set-extendedglob (zinit-autoload.zsh)
+   │  │  └─ .zinit-restore-extendedglob (zinit-autoload.zsh)
+   │  ├─ .zinit-diff-env-compute (zinit-autoload.zsh)
+   │  ├─ .zinit-format-env (zinit-autoload.zsh)
+   │  ├─ .zinit-diff-parameter-compute (zinit-autoload.zsh)
+   │  ├─ .zinit-format-parameter (zinit-autoload.zsh)
+   │  ├─ .zinit-find-completions-of-plugin (zinit-autoload.zsh)
+   │  │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+   │  ├─ .zinit-check-which-completions-are-installed (zinit-autoload.zsh)
+   │  └─ .zinit-check-which-completions-are-enabled (zinit-autoload.zsh)
+   ├─ .zinit-cd-quiet (zinit.zsh)
+   ├─ .zinit-restore-dir (zinit.zsh)
+   ├─ .zinit-diff-options-compute (zinit-autoload.zsh)
+   ├─ .zinit-save-set-extendedglob (zinit-autoload.zsh)
+   ├─ .zinit-restore-extendedglob (zinit-autoload.zsh)
+   ├─ .zinit-diff-functions-compute (zinit-autoload.zsh)
+   ├─ .zinit-diff-env-compute (zinit-autoload.zsh)
+   ├─ .zinit-diff-parameter-compute (zinit-autoload.zsh)
+   ├─ .zinit-debug-clear
+   │  ├─ .zinit-clear-report-for (zinit-autoload.zsh)
+   │  │  └─ .zinit-any-to-uspl2 (zinit-autoload.zsh), see above
+   │  └─ +zi-log (zinit.zsh), see above
+   ├─ .zinit-unregister-plugin (zinit-autoload.zsh)
+   │  └─ .zinit-any-to-user-plugin (zinit.zsh)
+   └─ .zinit-clear-report-for (zinit-autoload.zsh), see above
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-start]]
+== pass:c[.zinit-debug-start]
+
+[%unbreakable]
+--
+pass:c[Start debug mode]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]`` +
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff[``pass:c[.zinit-diff]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-on[``pass:c[.zinit-tmp-subst-on]``] (pass:c[zinit.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] +
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+Notes::
+pass:c[sets: ]``pass:c[ZINIT]``pass:c[ (associative)]
+None:: arguments, options, direct callers
+Source:: pass:c[zinit-additional.zsh]:140[[end:zinit-additional.2e.zsh:.2e.zinit-debug-start]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.7.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ +zi-log (zinit.zsh)
+│  └─ .zinit-main-message-formatter (zinit.zsh)
+├─ .zinit-diff (zinit.zsh)
+│  ├─ .zinit-diff-functions (zinit.zsh)
+│  ├─ .zinit-diff-options (zinit.zsh)
+│  ├─ .zinit-diff-env (zinit.zsh)
+│  └─ .zinit-diff-parameter (zinit.zsh)
+└─ .zinit-tmp-subst-on (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-status]]
+== pass:c[.zinit-debug-status]
+
+[%unbreakable]
+--
+pass:c[Revert changes made during debug mode]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]``
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] +
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+None:: arguments, explicit status, options, direct callers
+Source:: pass:c[zinit-additional.zsh]:157[[end:zinit-additional.2e.zsh:.2e.zinit-debug-status]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.8.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+└─ +zi-log (zinit.zsh)
+   └─ .zinit-main-message-formatter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2e.zinit-debug-stop]]
+== pass:c[.zinit-debug-stop]
+
+[%unbreakable]
+--
+pass:c[Stop debug mode]
+
+[horizontal]
+Return::
+pass:c[stdout: yes, via ]``pass:c[+zi-log]`` +
+pass:c[status: ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Calls::
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-off[``pass:c[.zinit-tmp-subst-off]``] (pass:c[zinit.zsh]),
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff[``pass:c[.zinit-diff]``] (pass:c[zinit.zsh])
+Referenced by::
+matches the run-time command word ``pass:c[.zinit-"$1"]`` in xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] +
+matches the run-time command word ``pass:c[.zinit-debug-${cmd}]`` in xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``]
+Notes::
+pass:c[sets: ]``pass:c[ZINIT]``pass:c[ (associative)]
+None:: arguments, options, direct callers
+Source:: pass:c[zinit-additional.zsh]:163[[end:zinit-additional.2e.zsh:.2e.zinit-debug-stop]]
+--
+
+ifndef::backend-pdf[]
+ifndef::backend-manpage[]
+.Call tree
+[%collapsible]
+====
+ifdef::zsd-dot[]
+graphviz::data/dot/zinit-additional.2e.zsh.9.dot[format=svg,svg-type=inline]
+endif::zsd-dot[]
+ifndef::zsd-dot[]
+[subs=specialchars]
+....
+├─ +zi-log (zinit.zsh)
+│  └─ .zinit-main-message-formatter (zinit.zsh)
+├─ .zinit-tmp-subst-off (zinit.zsh)
+└─ .zinit-diff (zinit.zsh)
+   ├─ .zinit-diff-functions (zinit.zsh)
+   ├─ .zinit-diff-options (zinit.zsh)
+   ├─ .zinit-diff-env (zinit.zsh)
+   └─ .zinit-diff-parameter (zinit.zsh)
+....
+endif::zsd-dot[]
+====
+endif::backend-manpage[]
+endif::backend-pdf[]
+
+[[fn:zinit-additional.2e.zsh:.2b.zinit-debug]]
+== pass:c[+zinit-debug]
+
+[%unbreakable]
+--
+....
++zinit-debug "$@"
+....
+
+pass:c[Debug command entry point]
+
+[horizontal]
+Arguments::
+``pass:c[$1]``pass:c[ → ]``pass:c[cmd]``pass:c[ (after ]``pass:c[zparseopts -D]``pass:c[)] +
+``pass:c[$@]``pass:c[ (after ]``pass:c[zparseopts -D]``pass:c[)] +
+pass:c[options: ]``pass:c[-h]``pass:c[, ]``pass:c[--help]``
+Return::
+pass:c[stdout: yes] +
+pass:c[status: ]``pass:c[1]``pass:c[, ]``pass:c[0]``pass:c[; status of the last command when no return runs]
+Options::
+pass:c[emulate: ]``pass:c[emulate -LR zsh]``pass:c[ (resets all options to that shell's defaults)] +
+pass:c[set: ]``pass:c[xtrace]``pass:c[ (kept if on), ]``pass:c[extendedglob]``pass:c[, ]``pass:c[nullglob]``pass:c[, ]``pass:c[typesetsilent]``pass:c[, ]``pass:c[warncreateglobal]`` +
+pass:c[unset: ]``pass:c[ksharrays]``pass:c[, ]``pass:c[kshglob]`` +
+pass:c[scope: local to the function (]``pass:c[emulate -L]``pass:c[)]
+Calls::
+Unknown callee: the command word ``pass:c[.zinit-debug-${cmd}]`` is computed at run time
+Called by::
+pass:c[zinit.zsh]:
+xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``]
+Uses:: ``pass:c[setopt]``, ``pass:c[zmodload]``, ``pass:c[zparseopts]``
+Source:: pass:c[zinit-additional.zsh]:181[[end:zinit-additional.2e.zsh:.2b.zinit-debug]]
+--
 

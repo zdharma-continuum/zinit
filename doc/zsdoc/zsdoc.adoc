@@ -1,0 +1,246 @@
+= pass:c[Zinit code documentation]
+:table-caption!:
+
+.Files
+[cols="4,>1",options="header"]
+|===
+|File |Functions
+|xref:zinit.zsh.adoc#file:zinit.2e.zsh[pass:c[zinit.zsh]] |79
+|xref:zinit-additional.zsh.adoc#file:zinit-additional.2e.zsh[pass:c[zinit-additional.zsh]] |11
+|xref:zinit-autoload.zsh.adoc#file:zinit-autoload.2e.zsh[pass:c[zinit-autoload.zsh]] |69
+|xref:zinit-install.zsh.adoc#file:zinit-install.2e.zsh[pass:c[zinit-install.zsh]] |46
+|xref:zinit-side.zsh.adoc#file:zinit-side.2e.zsh[pass:c[zinit-side.zsh]] |8
+|===
+
+See also the xref:#index:alphabetical[alphabetical index].
+
+include::zinit.zsh.adoc[leveloffset=+1]
+
+include::zinit-additional.zsh.adoc[leveloffset=+1]
+
+include::zinit-autoload.zsh.adoc[leveloffset=+1]
+
+include::zinit-install.zsh.adoc[leveloffset=+1]
+
+include::zinit-side.zsh.adoc[leveloffset=+1]
+
+[[index:alphabetical]]
+== Alphabetical index
+
+[cols="5,4,>1",options="header"]
+|===
+|Function |File |Line
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:add-zsh-hook[``pass:c[add-zsh-hook]``] |pass:c[zinit.zsh] |-
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.autoload[``pass:c[@autoload]``] |pass:c[zinit.zsh] |3280
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:colors[``pass:c[colors]``] |pass:c[zinit.zsh] |-
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.5f..5f.compile.5f.header[``pass:c[__compile_header]``] |pass:c[zinit-autoload.zsh] |1016
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:compinit[``pass:c[compinit]``] |pass:c[zinit-install.zsh] |-
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:compinit[``pass:c[compinit]``] |pass:c[zinit.zsh] |-
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:condition[``pass:c[condition]``] |pass:c[zinit-autoload.zsh] |1101
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions.gen.1[``pass:c[$f]``] |pass:c[zinit-additional.zsh] |87
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:is-at-least[``pass:c[is-at-least]``] |pass:c[zinit.zsh] |-
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit.gen.1[``pass:c[${MATCH#!}]``] |pass:c[zinit.zsh] |2902
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:pmodload[``pass:c[pmodload]``] |pass:c[zinit.zsh] |902
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-autoload.gen.1[``pass:c[${(q)${custom[++count*2\]}:-$func}]``] |pass:c[zinit.zsh] |432
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-autoload.gen.2[``pass:c[${(q)func}]``] |pass:c[zinit.zsh] |454
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zi-check-for-git-changes[``pass:c[.zi-check-for-git-changes]``] |pass:c[zinit-autoload.zsh] |1968
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zi-log[``pass:c[+zi-log]``] |pass:c[zinit.zsh] |2233
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zi.3a..3a.get-architecture[``pass:c[.zi::get-architecture]``] |pass:c[zinit-install.zsh] |1416
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:zi.3a..3a.version[``pass:c[zi::version]``] |pass:c[zinit-autoload.zsh] |3611
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zicdclear[``pass:c[zicdclear]``] |pass:c[zinit.zsh] |3262
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zicdreplay[``pass:c[zicdreplay]``] |pass:c[zinit.zsh] |3256
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zicompdef[``pass:c[zicompdef]``] |pass:c[zinit.zsh] |3276
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zicompinit[``pass:c[zicompinit]``] |pass:c[zinit.zsh] |3269
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zicp[``pass:c[zicp]``] |pass:c[zinit-install.zsh] |2011
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:ziextract[``pass:c[ziextract]``] |pass:c[zinit-install.zsh] |1541
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zimv[``pass:c[zimv]``] |pass:c[zinit-install.zsh] |2044
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zinit[``pass:c[zinit]``] |pass:c[zinit.zsh] |2657
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-add-fpath[``pass:c[.zinit-add-fpath]``] |pass:c[zinit.zsh] |1992
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-add-report[``pass:c[.zinit-add-report]``] |pass:c[zinit.zsh] |1984
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-any-colorify-as-uspl2[``pass:c[.zinit-any-colorify-as-uspl2]``] |pass:c[zinit-side.zsh] |14
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-pid[``pass:c[.zinit-any-to-pid]``] |pass:c[zinit.zsh] |1097
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-any-to-user-plugin[``pass:c[.zinit-any-to-user-plugin]``] |pass:c[zinit.zsh] |1055
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-any-to-uspl2[``pass:c[.zinit-any-to-uspl2]``] |pass:c[zinit-autoload.zsh] |220
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-at-eval[``pass:c[.zinit-at-eval]``] |pass:c[zinit-autoload.zsh] |303
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-at-eval[``pass:c[.zinit-at-eval]``] |pass:c[zinit-install.zsh] |1914
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atclone-hook[``pass:c[∞zinit-atclone-hook]``] |pass:c[zinit-install.zsh] |2308
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook[``pass:c[∞zinit-atpull-e-hook]``] |pass:c[zinit-install.zsh] |2435
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-hook[``pass:c[∞zinit-atpull-hook]``] |pass:c[zinit-install.zsh] |2459
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-build-module[``pass:c[.zinit-build-module]``] |pass:c[zinit-autoload.zsh] |733
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-cd[``pass:c[.zinit-cd]``] |pass:c[zinit-autoload.zsh] |812
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-cd-quiet[``pass:c[.zinit-cd-quiet]``] |pass:c[zinit.zsh] |1024
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-cdisable[``pass:c[.zinit-cdisable]``] |pass:c[zinit-autoload.zsh] |835
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-cenable[``pass:c[.zinit-cenable]``] |pass:c[zinit-autoload.zsh] |883
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-changes[``pass:c[.zinit-changes]``] |pass:c[zinit-autoload.zsh] |933
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2192.zinit-check[``pass:c[→zinit-check]``] |pass:c[zinit-install.zsh] |1652
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-check-comp-consistency[``pass:c[.zinit-check-comp-consistency]``] |pass:c[zinit-autoload.zsh] |560
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-check-which-completions-are-enabled[``pass:c[.zinit-check-which-completions-are-enabled]``] |pass:c[zinit-autoload.zsh] |610
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-check-which-completions-are-installed[``pass:c[.zinit-check-which-completions-are-installed]``] |pass:c[zinit-autoload.zsh] |586
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-clear-completions[``pass:c[.zinit-clear-completions]``] |pass:c[zinit-autoload.zsh] |951
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-clear-report-for[``pass:c[.zinit-clear-report-for]``] |pass:c[zinit-autoload.zsh] |252
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hook[``pass:c[__zinit-cmake-base-hook]``] |pass:c[zinit-install.zsh] |2277
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2b.zinit-cmake-hook[``pass:c[+zinit-cmake-hook]``] |pass:c[zinit-install.zsh] |2303
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-compdef-clear[``pass:c[.zinit-compdef-clear]``] |pass:c[zinit.zsh] |1973
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-compdef-replay[``pass:c[.zinit-compdef-replay]``] |pass:c[zinit.zsh] |1946
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compile-plugin[``pass:c[.zinit-compile-plugin]``] |pass:c[zinit-autoload.zsh] |1005
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-compile-plugin-hook[``pass:c[∞zinit-compile-plugin-hook]``] |pass:c[zinit-install.zsh] |2412
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compile-uncompile-all[``pass:c[.zinit-compile-uncompile-all]``] |pass:c[zinit-autoload.zsh] |1096
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-compiled[``pass:c[.zinit-compiled]``] |pass:c[zinit-autoload.zsh] |1126
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-compinit[``pass:c[.zinit-compinit]``] |pass:c[zinit-install.zsh] |632
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-compute-ice[``pass:c[.zinit-compute-ice]``] |pass:c[zinit-side.zsh] |58
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-base-hook[``pass:c[∞zinit-configure-base-hook]``] |pass:c[zinit-install.zsh] |2136
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-e-hook[``pass:c[∞zinit-configure-e-hook]``] |pass:c[zinit-install.zsh] |2188
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-hook[``pass:c[∞zinit-configure-hook]``] |pass:c[zinit-install.zsh] |2195
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-confirm[``pass:c[.zinit-confirm]``] |pass:c[zinit-autoload.zsh] |1194
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-countdown[``pass:c[.zinit-countdown]``] |pass:c[zinit-side.zsh] |198
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-cp-hook[``pass:c[∞zinit-cp-hook]``] |pass:c[zinit-install.zsh] |2408
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-create[``pass:c[.zinit-create]``] |pass:c[zinit-autoload.zsh] |1220
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2b.zinit-debug[``pass:c[+zinit-debug]``] |pass:c[zinit-additional.zsh] |181
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-clear[``pass:c[.zinit-debug-clear]``] |pass:c[zinit-additional.zsh] |108
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-report[``pass:c[.zinit-debug-report]``] |pass:c[zinit-additional.zsh] |119
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-revert[``pass:c[.zinit-debug-revert]``] |pass:c[zinit-additional.zsh] |129
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-start[``pass:c[.zinit-debug-start]``] |pass:c[zinit-additional.zsh] |140
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-status[``pass:c[.zinit-debug-status]``] |pass:c[zinit-additional.zsh] |157
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-debug-stop[``pass:c[.zinit-debug-stop]``] |pass:c[zinit-additional.zsh] |163
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-delete[``pass:c[.zinit-delete]``] |pass:c[zinit-autoload.zsh] |1350
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zinit-deploy-message[``pass:c[+zinit-deploy-message]``] |pass:c[zinit.zsh] |2038
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff[``pass:c[.zinit-diff]``] |pass:c[zinit.zsh] |999
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff-env[``pass:c[.zinit-diff-env]``] |pass:c[zinit.zsh] |960
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-diff-env-compute[``pass:c[.zinit-diff-env-compute]``] |pass:c[zinit-autoload.zsh] |105
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff-functions[``pass:c[.zinit-diff-functions]``] |pass:c[zinit.zsh] |930
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-diff-functions-compute[``pass:c[.zinit-diff-functions-compute]``] |pass:c[zinit-autoload.zsh] |37
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff-options[``pass:c[.zinit-diff-options]``] |pass:c[zinit.zsh] |946
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-diff-options-compute[``pass:c[.zinit-diff-options-compute]``] |pass:c[zinit-autoload.zsh] |73
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-diff-parameter[``pass:c[.zinit-diff-parameter]``] |pass:c[zinit.zsh] |986
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-diff-parameter-compute[``pass:c[.zinit-diff-parameter-compute]``] |pass:c[zinit-autoload.zsh] |166
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-download-file-stdout[``pass:c[.zinit-download-file-stdout]``] |pass:c[zinit-install.zsh] |671
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-download-snippet[``pass:c[.zinit-download-snippet]``] |pass:c[zinit-install.zsh] |853
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-edit[``pass:c[.zinit-edit]``] |pass:c[zinit-autoload.zsh] |1489
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-exists-message[``pass:c[.zinit-exists-message]``] |pass:c[zinit-autoload.zsh] |293
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically[``pass:c[.zinit-exists-physically]``] |pass:c[zinit-side.zsh] |225
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-exists-physically-message[``pass:c[.zinit-exists-physically-message]``] |pass:c[zinit-side.zsh] |241
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract[``pass:c[.zinit-extract]``] |pass:c[zinit-install.zsh] |1881
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2192.zinit-extract[``pass:c[→zinit-extract]``] |pass:c[zinit-install.zsh] |1658
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-extract-hook[``pass:c[∞zinit-extract-hook]``] |pass:c[zinit-install.zsh] |2336
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract-wrapper[``pass:c[.zinit-extract-wrapper]``] |pass:c[zinit-install.zsh] |1639
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-operation[``pass:c[∞zinit-file-cp-mv-operation]``] |pass:c[zinit-install.zsh] |2349
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-find-completions-of-plugin[``pass:c[.zinit-find-completions-of-plugin]``] |pass:c[zinit-autoload.zsh] |543
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-find-other-matches[``pass:c[.zinit-find-other-matches]``] |pass:c[zinit.zsh] |1144
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-first[``pass:c[.zinit-first]``] |pass:c[zinit-side.zsh] |277
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-forget-completion[``pass:c[.zinit-forget-completion]``] |pass:c[zinit-install.zsh] |824
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-format-env[``pass:c[.zinit-format-env]``] |pass:c[zinit-autoload.zsh] |407
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-format-functions[``pass:c[.zinit-format-functions]``] |pass:c[zinit-autoload.zsh] |320
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-format-options[``pass:c[.zinit-format-options]``] |pass:c[zinit-autoload.zsh] |372
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-format-parameter[``pass:c[.zinit-format-parameter]``] |pass:c[zinit-autoload.zsh] |434
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-auto[``pass:c[.zinit-formatter-auto]``] |pass:c[zinit.zsh] |2057
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-bar[``pass:c[.zinit-formatter-bar]``] |pass:c[zinit.zsh] |2148
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-bar-util[``pass:c[.zinit-formatter-bar-util]``] |pass:c[zinit.zsh] |2158
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-pid[``pass:c[.zinit-formatter-pid]``] |pass:c[zinit.zsh] |2125
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-th-bar[``pass:c[.zinit-formatter-th-bar]``] |pass:c[zinit.zsh] |2153
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-formatter-url[``pass:c[.zinit-formatter-url]``] |pass:c[zinit.zsh] |2169
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-get-completion-owner[``pass:c[.zinit-get-completion-owner]``] |pass:c[zinit-autoload.zsh] |494
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-get-completion-owner-uspl2col[``pass:c[.zinit-get-completion-owner-uspl2col]``] |pass:c[zinit-autoload.zsh] |532
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package[``pass:c[.zinit-get-cygwin-package]``] |pass:c[zinit-install.zsh] |1926
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-latest-gh-r-url-part[``pass:c[.zinit-get-latest-gh-r-url-part]``] |pass:c[zinit-install.zsh] |1460
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-get-mtime-into[``pass:c[.zinit-get-mtime-into]``] |pass:c[zinit.zsh] |1011
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-get-object-path[``pass:c[.zinit-get-object-path]``] |pass:c[zinit.zsh] |1209
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-package[``pass:c[.zinit-get-package]``] |pass:c[zinit-install.zsh] |62
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-get-path[``pass:c[.zinit-get-path]``] |pass:c[zinit-autoload.zsh] |1518
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-url-mtime[``pass:c[.zinit-get-url-mtime]``] |pass:c[zinit-install.zsh] |741
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.3a.zinit-git-clone[``pass:c[:zinit-git-clone]``] |pass:c[zinit-install.zsh] |425
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-glance[``pass:c[.zinit-glance]``] |pass:c[zinit-autoload.zsh] |1536
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-help[``pass:c[.zinit-help]``] |pass:c[zinit-autoload.zsh] |1581
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-ice[``pass:c[.zinit-ice]``] |pass:c[zinit.zsh] |2330
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-install-completions[``pass:c[.zinit-install-completions]``] |pass:c[zinit-install.zsh] |552
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-jq-check[``pass:c[.zinit-jq-check]``] |pass:c[zinit-install.zsh] |13
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-json-get-value[``pass:c[.zinit-json-get-value]``] |pass:c[zinit-install.zsh] |28
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-json-to-array[``pass:c[.zinit-json-to-array]``] |pass:c[zinit-install.zsh] |41
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-list-bindkeys[``pass:c[.zinit-list-bindkeys]``] |pass:c[zinit-autoload.zsh] |1649
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-list-compdef-replay[``pass:c[.zinit-list-compdef-replay]``] |pass:c[zinit-autoload.zsh] |1706
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-list-plugins[``pass:c[.zinit-list-plugins]``] |pass:c[zinit-autoload.zsh] |1715
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-list-snippets[``pass:c[.zinit-list-snippets]``] |pass:c[zinit-autoload.zsh] |1739
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load[``pass:c[.zinit-load]``] |pass:c[zinit.zsh] |1683
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load-ices[``pass:c[.zinit-load-ices]``] |pass:c[zinit.zsh] |2398
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load-object[``pass:c[.zinit-load-object]``] |pass:c[zinit.zsh] |1399
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load-plugin[``pass:c[.zinit-load-plugin]``] |pass:c[zinit.zsh] |1795
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-load-snippet[``pass:c[.zinit-load-snippet]``] |pass:c[zinit.zsh] |1439
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-main-message-formatter[``pass:c[.zinit-main-message-formatter]``] |pass:c[zinit.zsh] |2197
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[``pass:c[∞zinit-make-base-hook]``] |pass:c[zinit-install.zsh] |2201
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-e-hook[``pass:c[∞zinit-make-e-hook]``] |pass:c[zinit-install.zsh] |2263
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-ee-hook[``pass:c[∞zinit-make-ee-hook]``] |pass:c[zinit-install.zsh] |2267
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-hook[``pass:c[∞zinit-make-hook]``] |pass:c[zinit-install.zsh] |2271
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zinit-message[``pass:c[+zinit-message]``] |pass:c[zinit.zsh] |2270
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-mirror-using-svn[``pass:c[.zinit-mirror-using-svn]``] |pass:c[zinit-install.zsh] |788
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-module[``pass:c[.zinit-module]``] |pass:c[zinit-autoload.zsh] |778
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-mv-hook[``pass:c[∞zinit-mv-hook]``] |pass:c[zinit-install.zsh] |2404
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-pack-ice[``pass:c[.zinit-pack-ice]``] |pass:c[zinit.zsh] |2392
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-pager[``pass:c[.zinit-pager]``] |pass:c[zinit-autoload.zsh] |692
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-parse-opts[``pass:c[.zinit-parse-opts]``] |pass:c[zinit.zsh] |2319
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2b.zinit-prehelp-usage-message[``pass:c[+zinit-prehelp-usage-message]``] |pass:c[zinit.zsh] |2275
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-prepare-home[``pass:c[.zinit-prepare-home]``] |pass:c[zinit.zsh] |1336
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-prepare-readlink[``pass:c[.zinit-prepare-readlink]``] |pass:c[zinit-autoload.zsh] |240
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-prompt[``pass:c[.zinit-prompt]``] |pass:c[zinit-autoload.zsh] |1774
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-ps-on-update-hook[``pass:c[∞zinit-ps-on-update-hook]``] |pass:c[zinit-install.zsh] |2483
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-recall[``pass:c[.zinit-recall]``] |pass:c[zinit-autoload.zsh] |1781
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-recently[``pass:c[.zinit-recently]``] |pass:c[zinit-autoload.zsh] |1835
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zinit-register-annex[``pass:c[@zinit-register-annex]``] |pass:c[zinit.zsh] |1286
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zinit-register-hook[``pass:c[@zinit-register-hook]``] |pass:c[zinit.zsh] |1303
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-register-plugin[``pass:c[.zinit-register-plugin]``] |pass:c[zinit.zsh] |1174
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-reload-and-run[``pass:c[:zinit-reload-and-run]``] |pass:c[zinit.zsh] |319
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-reset-hook[``pass:c[∞zinit-reset-hook]``] |pass:c[zinit-install.zsh] |2050
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-restore-dir[``pass:c[.zinit-restore-dir]``] |pass:c[zinit.zsh] |1041
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-restore-extendedglob[``pass:c[.zinit-restore-extendedglob]``] |pass:c[zinit-autoload.zsh] |233
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-run[``pass:c[.zinit-run]``] |pass:c[zinit.zsh] |2008
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-run-delete-hooks[``pass:c[.zinit-run-delete-hooks]``] |pass:c[zinit-autoload.zsh] |1866
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-run-task[``pass:c[.zinit-run-task]``] |pass:c[zinit.zsh] |2446
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-save-set-extendedglob[``pass:c[.zinit-save-set-extendedglob]``] |pass:c[zinit-autoload.zsh] |227
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zinit-scheduler[``pass:c[@zinit-scheduler]``] |pass:c[zinit.zsh] |2547
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-search-completions[``pass:c[.zinit-search-completions]``] |pass:c[zinit-autoload.zsh] |1907
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-self-update[``pass:c[.zinit-self-update]``] |pass:c[zinit-autoload.zsh] |1990
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-service[``pass:c[.zinit-service]``] |pass:c[zinit-additional.zsh] |40
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-set-m-func[``pass:c[.zinit-set-m-func]``] |pass:c[zinit.zsh] |1415
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-setup-params[``pass:c[.zinit-setup-params]``] |pass:c[zinit.zsh] |2424
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-setup-plugin-dir[``pass:c[.zinit-setup-plugin-dir]``] |pass:c[zinit-install.zsh] |298
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-all-reports[``pass:c[.zinit-show-all-reports]``] |pass:c[zinit-autoload.zsh] |2055
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-completions[``pass:c[.zinit-show-completions]``] |pass:c[zinit-autoload.zsh] |2070
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-debug-report[``pass:c[.zinit-show-debug-report]``] |pass:c[zinit-autoload.zsh] |2159
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-report[``pass:c[.zinit-show-report]``] |pass:c[zinit-autoload.zsh] |2167
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-times[``pass:c[.zinit-show-times]``] |pass:c[zinit-autoload.zsh] |2261
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-show-zstatus[``pass:c[.zinit-show-zstatus]``] |pass:c[zinit-autoload.zsh] |2333
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-single-line[``pass:c[.zinit-single-line]``] |pass:c[zinit-install.zsh] |1391
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-store-ices[``pass:c[.zinit-store-ices]``] |pass:c[zinit-side.zsh] |313
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-stress[``pass:c[.zinit-stress]``] |pass:c[zinit-autoload.zsh] |2412
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-submit-turbo[``pass:c[.zinit-submit-turbo]``] |pass:c[zinit.zsh] |2501
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zinit-substitute[``pass:c[@zinit-substitute]``] |pass:c[zinit.zsh] |1242
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-alias[``pass:c[:zinit-tmp-subst-alias]``] |pass:c[zinit.zsh] |665
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-autoload[``pass:c[:zinit-tmp-subst-autoload]``] |pass:c[zinit.zsh] |343
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-bindkey[``pass:c[:zinit-tmp-subst-bindkey]``] |pass:c[zinit.zsh] |473
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-compdef[``pass:c[:zinit-tmp-subst-compdef]``] |pass:c[zinit.zsh] |775
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-off[``pass:c[.zinit-tmp-subst-off]``] |pass:c[zinit.zsh] |857
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-tmp-subst-on[``pass:c[.zinit-tmp-subst-on]``] |pass:c[zinit.zsh] |787
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.3a.zinit-tmp-subst-source[``pass:c[:zinit-tmp-subst-source]``] |pass:c[zinit-additional.zsh] |5
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-zle[``pass:c[:zinit-tmp-subst-zle]``] |pass:c[zinit.zsh] |716
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.3a.zinit-tmp-subst-zstyle[``pass:c[:zinit-tmp-subst-zstyle]``] |pass:c[zinit.zsh] |625
+|xref:zinit-side.zsh.adoc#fn:zinit-side.2e.zsh:.2e.zinit-two-paths[``pass:c[.zinit-two-paths]``] |pass:c[zinit-side.zsh] |362
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-uncompile-plugin[``pass:c[.zinit-uncompile-plugin]``] |pass:c[zinit-autoload.zsh] |1156
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-uninstall-completions[``pass:c[.zinit-uninstall-completions]``] |pass:c[zinit-autoload.zsh] |629
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-unload[``pass:c[.zinit-unload]``] |pass:c[zinit-autoload.zsh] |2468
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-unregister-plugin[``pass:c[.zinit-unregister-plugin]``] |pass:c[zinit-autoload.zsh] |21
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-all-parallel[``pass:c[.zinit-update-all-parallel]``] |pass:c[zinit-autoload.zsh] |2921
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status[``pass:c[.zinit-update-or-status]``] |pass:c[zinit-autoload.zsh] |3027
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status-all[``pass:c[.zinit-update-or-status-all]``] |pass:c[zinit-autoload.zsh] |3395
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-update-or-status-snippet[``pass:c[.zinit-update-or-status-snippet]``] |pass:c[zinit-autoload.zsh] |3549
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-update-snippet[``pass:c[.zinit-update-snippet]``] |pass:c[zinit-install.zsh] |1297
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-util-shands-path[``pass:c[.zinit-util-shands-path]``] |pass:c[zinit.zsh] |1129
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-validate-ice[``pass:c[.zinit-validate-ice]``] |pass:c[zinit.zsh] |2357
+|xref:zinit-autoload.zsh.adoc#fn:zinit-autoload.2e.zsh:.2e.zinit-wait-for-update-jobs[``pass:c[.zinit-wait-for-update-jobs]``] |pass:c[zinit-autoload.zsh] |3586
+|xref:zinit-additional.zsh.adoc#fn:zinit-additional.2e.zsh:.2e.zinit-wrap-track-functions[``pass:c[.zinit-wrap-track-functions]``] |pass:c[zinit-additional.zsh] |80
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2d.zinit.5f.scheduler.5f.add.5f.sh[``pass:c[-zinit_scheduler_add_sh]``] |pass:c[zinit.zsh] |2523
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zpcdclear[``pass:c[zpcdclear]``] |pass:c[zinit.zsh] |3302
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zpcdreplay[``pass:c[zpcdreplay]``] |pass:c[zinit.zsh] |3298
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zpcompdef[``pass:c[zpcompdef]``] |pass:c[zinit.zsh] |3311
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zpcompinit[``pass:c[zpcompinit]``] |pass:c[zinit.zsh] |3306
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:zplugin[``pass:c[zplugin]``] |pass:c[zinit.zsh] |3294
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zsh-plugin-run-on-unload[``pass:c[@zsh-plugin-run-on-unload]``] |pass:c[zinit.zsh] |1318
+|xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.40.zsh-plugin-run-on-update[``pass:c[@zsh-plugin-run-on-update]``] |pass:c[zinit.zsh] |1324
+|===
