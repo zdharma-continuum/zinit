@@ -30,30 +30,30 @@ ifndef::backend-manpage[]
 |xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract-wrapper[``pass:c[.zinit-extract-wrapper]``] |Defined inside ``pass:c[ziextract]`` |1639
 |xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2192.zinit-check[``pass:c[→zinit-check]``] |Defined inside ``pass:c[ziextract]`` |1652
 |xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2192.zinit-extract[``pass:c[→zinit-extract]``] |Defined inside ``pass:c[ziextract]`` (16 definitions) |1658
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract[``pass:c[.zinit-extract]``] | |1858
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-at-eval[``pass:c[.zinit-at-eval]``] | |1891
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package[``pass:c[.zinit-get-cygwin-package]``] | |1903
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zicp[``pass:c[zicp]``] | |1988
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zimv[``pass:c[zimv]``] | |2021
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-reset-hook[``pass:c[∞zinit-reset-hook]``] | |2027
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-base-hook[``pass:c[∞zinit-configure-base-hook]``] |pass:c[A base common implementation of the configure ice] |2113
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-e-hook[``pass:c[∞zinit-configure-e-hook]``] | |2165
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-hook[``pass:c[∞zinit-configure-hook]``] |pass:c[The non-! version of configure'' ice.] |2172
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[``pass:c[∞zinit-make-base-hook]``] |pass:c[A base common implementation of the make ice] |2178
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-e-hook[``pass:c[∞zinit-make-e-hook]``] | |2240
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-ee-hook[``pass:c[∞zinit-make-ee-hook]``] | |2244
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-hook[``pass:c[∞zinit-make-hook]``] | |2248
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hook[``pass:c[__zinit-cmake-base-hook]``] |pass:c[FUNCTION: __zinit-cmake-base-hook [[[ A base common implementation of the cmake ice] |2254
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2b.zinit-cmake-hook[``pass:c[+zinit-cmake-hook]``] | |2280
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atclone-hook[``pass:c[∞zinit-atclone-hook]``] | |2285
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-extract-hook[``pass:c[∞zinit-extract-hook]``] | |2313
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-operation[``pass:c[∞zinit-file-cp-mv-operation]``] | |2326
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-mv-hook[``pass:c[∞zinit-mv-hook]``] | |2381
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-cp-hook[``pass:c[∞zinit-cp-hook]``] | |2385
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-compile-plugin-hook[``pass:c[∞zinit-compile-plugin-hook]``] | |2389
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook[``pass:c[∞zinit-atpull-e-hook]``] | |2412
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-hook[``pass:c[∞zinit-atpull-hook]``] | |2436
-|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-ps-on-update-hook[``pass:c[∞zinit-ps-on-update-hook]``] | |2460
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract[``pass:c[.zinit-extract]``] | |1881
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-at-eval[``pass:c[.zinit-at-eval]``] | |1914
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package[``pass:c[.zinit-get-cygwin-package]``] | |1926
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zicp[``pass:c[zicp]``] | |2011
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zimv[``pass:c[zimv]``] | |2044
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-reset-hook[``pass:c[∞zinit-reset-hook]``] | |2050
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-base-hook[``pass:c[∞zinit-configure-base-hook]``] |pass:c[A base common implementation of the configure ice] |2136
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-e-hook[``pass:c[∞zinit-configure-e-hook]``] | |2188
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-hook[``pass:c[∞zinit-configure-hook]``] |pass:c[The non-! version of configure'' ice.] |2195
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[``pass:c[∞zinit-make-base-hook]``] |pass:c[A base common implementation of the make ice] |2201
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-e-hook[``pass:c[∞zinit-make-e-hook]``] | |2263
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-ee-hook[``pass:c[∞zinit-make-ee-hook]``] | |2267
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-hook[``pass:c[∞zinit-make-hook]``] | |2271
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hook[``pass:c[__zinit-cmake-base-hook]``] |pass:c[FUNCTION: __zinit-cmake-base-hook [[[ A base common implementation of the cmake ice] |2277
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2b.zinit-cmake-hook[``pass:c[+zinit-cmake-hook]``] | |2303
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atclone-hook[``pass:c[∞zinit-atclone-hook]``] | |2308
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-extract-hook[``pass:c[∞zinit-extract-hook]``] | |2336
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-operation[``pass:c[∞zinit-file-cp-mv-operation]``] | |2349
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-mv-hook[``pass:c[∞zinit-mv-hook]``] | |2404
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-cp-hook[``pass:c[∞zinit-cp-hook]``] | |2408
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-compile-plugin-hook[``pass:c[∞zinit-compile-plugin-hook]``] | |2412
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook[``pass:c[∞zinit-atpull-e-hook]``] | |2435
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-atpull-hook[``pass:c[∞zinit-atpull-hook]``] | |2459
+|xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-ps-on-update-hook[``pass:c[∞zinit-ps-on-update-hook]``] | |2483
 |xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:compinit[``pass:c[compinit]``] |pass:c[Initialisation for new style completion.] |-
 |===
 endif::[]
@@ -1280,7 +1280,7 @@ Unknown callee: the command words ``pass:c[$ZINIT[BIN_DIR\]/share/rpm2cpio.zsh]`
 Referenced by::
 passed by name in: xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:ziextract[``pass:c[ziextract]``]
 None:: arguments, options, direct callers
-Source:: pass:c[zinit-install.zsh]:1658 (16 definitions, lines 1658, 1661, 1664, 1667, 1670, 1673, 1676, 1679, 1687, 1704, 1717, 1726, 1729, 1749, 1752, 1755)[[end:zinit-install.2e.zsh:.2192.zinit-extract]]
+Source:: pass:c[zinit-install.zsh]:1658 (16 definitions, lines 1658, 1661, 1664, 1667, 1670, 1673, 1676, 1679, 1687, 1704, 1717, 1726, 1729, 1755, 1758, 1761)[[end:zinit-install.2e.zsh:.2192.zinit-extract]]
 --
 
 ifndef::backend-pdf[]
@@ -1333,7 +1333,7 @@ pass:c[zinit-install.zsh]:
 xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-extract-hook[``pass:c[∞zinit-extract-hook]``]
 Uses:: ``pass:c[setopt]``
 None:: header comment, explicit status
-Source:: pass:c[zinit-install.zsh]:1858[[end:zinit-install.2e.zsh:.2e.zinit-extract]]
+Source:: pass:c[zinit-install.zsh]:1881[[end:zinit-install.2e.zsh:.2e.zinit-extract]]
 --
 
 ifndef::backend-pdf[]
@@ -1388,7 +1388,7 @@ Uses:: ``pass:c[eval]``
 Notes::
 pass:c[why stdout is Unknown: code read at run time: ]``pass:c[eval]``
 None:: header comment, options
-Source:: pass:c[zinit-install.zsh]:1891[[end:zinit-install.2e.zsh:.2e.zinit-at-eval]]
+Source:: pass:c[zinit-install.zsh]:1914[[end:zinit-install.2e.zsh:.2e.zinit-at-eval]]
 --
 
 [[fn:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package]]
@@ -1422,7 +1422,7 @@ Uses:: ``pass:c[setopt]``
 Notes::
 pass:c[may set: ]``pass:c[mirror]``pass:c[; Unknown (a local declaration of the name is not on every path)]
 None:: header comment
-Source:: pass:c[zinit-install.zsh]:1903[[end:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package]]
+Source:: pass:c[zinit-install.zsh]:1926[[end:zinit-install.2e.zsh:.2e.zinit-get-cygwin-package]]
 --
 
 ifndef::backend-pdf[]
@@ -1478,7 +1478,7 @@ Environment:: ``pass:c[ZPFX]`` (pass:c[zinit.zsh])
 Notes::
 pass:c[why stdout is Unknown: builtin that can print: ]``pass:c[cd]``pass:c[; external command: ]``pass:c[mkdir]``pass:c[, ]``pass:c[$cmd]``
 None:: header comment, calls
-Source:: pass:c[zinit-install.zsh]:1988[[end:zinit-install.2e.zsh:zicp]]
+Source:: pass:c[zinit-install.zsh]:2011[[end:zinit-install.2e.zsh:zicp]]
 --
 
 [[fn:zinit-install.2e.zsh:zimv]]
@@ -1502,7 +1502,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:zicp[``pass:c[zicp]``]
 Notes::
 pass:c[why stdout is Unknown: callee: ]``pass:c[zicp]``
 None:: header comment, explicit status, options, callers
-Source:: pass:c[zinit-install.zsh]:2021[[end:zinit-install.2e.zsh:zimv]]
+Source:: pass:c[zinit-install.zsh]:2044[[end:zinit-install.2e.zsh:zimv]]
 --
 
 [[fn:zinit-install.2e.zsh:.221e.zinit-reset-hook]]
@@ -1534,7 +1534,7 @@ Uses:: ``pass:c[eval]``
 Notes::
 pass:c[sets: ]``pass:c[ZINIT]``pass:c[ (associative)]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2027[[end:zinit-install.2e.zsh:.221e.zinit-reset-hook]]
+Source:: pass:c[zinit-install.zsh]:2050[[end:zinit-install.2e.zsh:.221e.zinit-reset-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1595,7 +1595,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-e-hook
 xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-hook[``pass:c[∞zinit-configure-hook]``]
 Uses:: ``pass:c[eval]``, ``pass:c[setopt]``
 Environment:: ``pass:c[ZPFX]`` (pass:c[zinit.zsh])
-Source:: pass:c[zinit-install.zsh]:2113[[end:zinit-install.2e.zsh:.221e.zinit-configure-base-hook]]
+Source:: pass:c[zinit-install.zsh]:2136[[end:zinit-install.2e.zsh:.221e.zinit-configure-base-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1639,7 +1639,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-base-h
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2165[[end:zinit-install.2e.zsh:.221e.zinit-configure-e-hook]]
+Source:: pass:c[zinit-install.zsh]:2188[[end:zinit-install.2e.zsh:.221e.zinit-configure-e-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1691,7 +1691,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-configure-base-h
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2172[[end:zinit-install.2e.zsh:.221e.zinit-configure-hook]]
+Source:: pass:c[zinit-install.zsh]:2195[[end:zinit-install.2e.zsh:.221e.zinit-configure-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1756,7 +1756,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-hook[``pass
 Uses:: ``pass:c[eval]``, ``pass:c[setopt]``
 Notes::
 pass:c[sets: ]``pass:c[build]``pass:c[ (scalar), ]``pass:c[install]``pass:c[ (scalar)]
-Source:: pass:c[zinit-install.zsh]:2178[[end:zinit-install.2e.zsh:.221e.zinit-make-base-hook]]
+Source:: pass:c[zinit-install.zsh]:2201[[end:zinit-install.2e.zsh:.221e.zinit-make-base-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1798,7 +1798,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[`
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2240[[end:zinit-install.2e.zsh:.221e.zinit-make-e-hook]]
+Source:: pass:c[zinit-install.zsh]:2263[[end:zinit-install.2e.zsh:.221e.zinit-make-e-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1841,7 +1841,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[`
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2244[[end:zinit-install.2e.zsh:.221e.zinit-make-ee-hook]]
+Source:: pass:c[zinit-install.zsh]:2267[[end:zinit-install.2e.zsh:.221e.zinit-make-ee-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1884,7 +1884,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-make-base-hook[`
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2248[[end:zinit-install.2e.zsh:.221e.zinit-make-hook]]
+Source:: pass:c[zinit-install.zsh]:2271[[end:zinit-install.2e.zsh:.221e.zinit-make-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1941,7 +1941,7 @@ Called by::
 pass:c[zinit-install.zsh]:
 xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2b.zinit-cmake-hook[``pass:c[+zinit-cmake-hook]``]
 Uses:: ``pass:c[eval]``, ``pass:c[setopt]``
-Source:: pass:c[zinit-install.zsh]:2254[[end:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hook]]
+Source:: pass:c[zinit-install.zsh]:2277[[end:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -1982,7 +1982,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.5f..5f.zinit-cmake-base-hoo
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2280[[end:zinit-install.2e.zsh:.2b.zinit-cmake-hook]]
+Source:: pass:c[zinit-install.zsh]:2303[[end:zinit-install.2e.zsh:.2b.zinit-cmake-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2035,7 +2035,7 @@ Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 Uses:: ``pass:c[eval]``
 None:: header comment, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2285[[end:zinit-install.2e.zsh:.221e.zinit-atclone-hook]]
+Source:: pass:c[zinit-install.zsh]:2308[[end:zinit-install.2e.zsh:.221e.zinit-atclone-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2086,7 +2086,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.2e.zinit-extract[``pass:c[.
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2313[[end:zinit-install.2e.zsh:.221e.zinit-extract-hook]]
+Source:: pass:c[zinit-install.zsh]:2336[[end:zinit-install.2e.zsh:.221e.zinit-extract-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2144,7 +2144,7 @@ pass:c[zinit-install.zsh]:
 xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-mv-hook[``pass:c[∞zinit-mv-hook]``],
 xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-cp-hook[``pass:c[∞zinit-cp-hook]``]
 None:: header comment, options
-Source:: pass:c[zinit-install.zsh]:2326[[end:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-operation]]
+Source:: pass:c[zinit-install.zsh]:2349[[end:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-operation]]
 --
 
 ifndef::backend-pdf[]
@@ -2187,7 +2187,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-opera
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2381[[end:zinit-install.2e.zsh:.221e.zinit-mv-hook]]
+Source:: pass:c[zinit-install.zsh]:2404[[end:zinit-install.2e.zsh:.221e.zinit-mv-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2231,7 +2231,7 @@ xref:zinit-install.zsh.adoc#fn:zinit-install.2e.zsh:.221e.zinit-file-cp-mv-opera
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, explicit status, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2385[[end:zinit-install.2e.zsh:.221e.zinit-cp-hook]]
+Source:: pass:c[zinit-install.zsh]:2408[[end:zinit-install.2e.zsh:.221e.zinit-cp-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2285,7 +2285,7 @@ Uses:: ``pass:c[setopt]``, ``pass:c[source]``
 Notes::
 pass:c[left set by callee: ]``pass:c[REPLY]``pass:c[ (]``pass:c[.zinit-compile-plugin]``pass:c[), ]``pass:c[reply]``pass:c[ (]``pass:c[.zinit-compile-plugin]``pass:c[)]
 None:: header comment, direct callers
-Source:: pass:c[zinit-install.zsh]:2389[[end:zinit-install.2e.zsh:.221e.zinit-compile-plugin-hook]]
+Source:: pass:c[zinit-install.zsh]:2412[[end:zinit-install.2e.zsh:.221e.zinit-compile-plugin-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2359,7 +2359,7 @@ xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-restore-dir[``pass:c[.zinit-restor
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2412[[end:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook]]
+Source:: pass:c[zinit-install.zsh]:2435[[end:zinit-install.2e.zsh:.221e.zinit-atpull-e-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2413,7 +2413,7 @@ xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.2e.zinit-restore-dir[``pass:c[.zinit-restor
 Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 None:: header comment, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2436[[end:zinit-install.2e.zsh:.221e.zinit-atpull-hook]]
+Source:: pass:c[zinit-install.zsh]:2459[[end:zinit-install.2e.zsh:.221e.zinit-atpull-hook]]
 --
 
 ifndef::backend-pdf[]
@@ -2467,7 +2467,7 @@ Referenced by::
 passed by name in: xref:zinit.zsh.adoc#fn:zinit.2e.zsh:.body.[Script body]
 Uses:: ``pass:c[eval]``
 None:: header comment, options, direct callers
-Source:: pass:c[zinit-install.zsh]:2460[[end:zinit-install.2e.zsh:.221e.zinit-ps-on-update-hook]]
+Source:: pass:c[zinit-install.zsh]:2483[[end:zinit-install.2e.zsh:.221e.zinit-ps-on-update-hook]]
 --
 
 ifndef::backend-pdf[]
