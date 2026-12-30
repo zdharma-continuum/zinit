@@ -937,6 +937,23 @@
   assert "$plugin_dir/Ghostty.app/Contents/MacOS/ghostty" is_executable
   command rm -rf "$app"
 }
+@test 'wildcard ver with gh-r' { # ver'eza-*' resolves via releases?q=eza-* on install and update
+  run zinit from'gh-r' id-as'eza/wildcard-ver' ver'eza-*' lbin'!eza' for @cargo-bins/cargo-quickinstall
+  assert $state equals 0
+  local eza="$ZBIN/eza"; assert "$eza" is_executable
+  run "$eza" --version; assert $state equals 0
+
+  local plugin_dir="${ZINIT[PLUGINS_DIR]}/eza---wildcard-ver"
+  assert "$(<"$plugin_dir/._zinit/ver")" same_as "eza-*"
+
+  # Tamper with stored release info so zinit update resolves ver'eza-*' again
+  echo "/fake/old/release" >! "$plugin_dir/._zinit/is_release"
+  run zinit update eza/wildcard-ver
+  assert $state equals 0
+  assert "$eza" is_executable
+  run "$eza" --version; assert $state equals 0
+  assert "$(<"$plugin_dir/._zinit/ver")" same_as "eza-*"
+}
 
 #=============
 # Flaky Tests
