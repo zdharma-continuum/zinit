@@ -1862,6 +1862,15 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
         popd >/dev/null
     done
 } # ]]]
+# FUNCTION: .zinit-reload [[[
+# Reloads zinit and its helper files and stores their new modification times.
+.zinit-reload() {
+    local file
+    for file ( "" -side -install -autoload ) {
+        source "${ZINIT[BIN_DIR]}/zinit${file}.zsh"
+        .zinit-get-mtime-into "${ZINIT[BIN_DIR]}/zinit${file}.zsh" "ZINIT[mtime${file}]"
+    }
+} # ]]]
 # FUNCTION: .zinit-run-delete-hooks [[[
 .zinit-run-delete-hooks () {
     local make_path=$5/Makefile mfest_path=$5/build/install_manifest.txt quiet='2>/dev/null 1>&2'
@@ -2032,7 +2041,6 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
         }
         command rm -f $ZINIT[BIN_DIR]/*.zwc(DN)
         zcompile -U $ZINIT[BIN_DIR]/zinit.zsh
-        # One call per file: zcompile writes all further arguments into the .zwc of the first one.
         zcompile -U $ZINIT[BIN_DIR]/zinit-side.zsh
         zcompile -U $ZINIT[BIN_DIR]/zinit-install.zsh
         zcompile -U $ZINIT[BIN_DIR]/zinit-autoload.zsh
@@ -2042,15 +2050,7 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
         (( ! OPTS[opt_-q,--quiet] )) && +zi-log "{pre}[self-update]{info} reloading zinit for the current session{rst}"
 
         # +zi-log "{pre}[self-update]{info} resetting zinit repository via{rst}: {cmd}${ICE[reset]:-git reset --hard HEAD}{rst}"
-        source $ZINIT[BIN_DIR]/zinit.zsh
-        source $ZINIT[BIN_DIR]/zinit-side.zsh
-        source $ZINIT[BIN_DIR]/zinit-install.zsh
-        source $ZINIT[BIN_DIR]/zinit-autoload.zsh
-        # Read and remember the new modification timestamps
-        local file
-        for file ( "" -side -install -autoload ) {
-            .zinit-get-mtime-into "${ZINIT[BIN_DIR]}/zinit$file.zsh" "ZINIT[mtime$file]"
-        }
+        .zinit-reload
     fi
 } # ]]]
 
@@ -3426,13 +3426,7 @@ print -- "\nAvailable ice-modifiers:\n\n${ice_order[*]}"
     )) {
         +zi-log "{msg2}Detected Zinit update in another session -" \
             "{pre}reloading Zinit{msg2}{…}{rst}"
-        source $ZINIT[BIN_DIR]/zinit.zsh
-        source $ZINIT[BIN_DIR]/zinit-side.zsh
-        source $ZINIT[BIN_DIR]/zinit-install.zsh
-        source $ZINIT[BIN_DIR]/zinit-autoload.zsh
-        for file ( "" -side -install -autoload ) {
-            .zinit-get-mtime-into "${ZINIT[BIN_DIR]}/zinit$file.zsh" "ZINIT[mtime$file]"
-        }
+        .zinit-reload
         +zi-log "%B{pname}Done.{rst}"$'\n'
         .zinit-update-or-status-all "$1" restart
         return $?
