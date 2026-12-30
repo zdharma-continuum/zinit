@@ -130,6 +130,33 @@
   done
   restore_self_update_origin
 }
+@test 'self-update compiles each source file into its own zwc' {
+  make_self_update_behind_upstream
+  run zinit self-update --quiet
+  assert $state equals 0
+  for file in zinit{,-side,-install,-autoload,-additional}.zsh; do
+    run zcompile -t "${ZINIT[BIN_DIR]}/${file}.zwc" "$file"
+    assert $state equals 0
+  done
+  restore_self_update_origin
+}
+@test 'self-update reloads the helper files in the current session' {
+  builtin source "${ZINIT[BIN_DIR]}/zinit-install.zsh"
+  builtin source "${ZINIT[BIN_DIR]}/zinit-autoload.zsh"
+  make_self_update_behind_upstream
+  # One function from each of zinit-side.zsh, zinit-install.zsh and zinit-autoload.zsh.
+  local -a helpers=( .zinit-compute-ice .zinit-get-package .zinit-confirm )
+  for helper in $helpers; do
+    functions[$helper]='builtin print stale'
+  done
+  # Not through `run', which uses a subshell.
+  zinit self-update --quiet
+  assert $? equals 0
+  for helper in $helpers; do
+    assert "${functions[$helper]}" does_not_contain 'print stale'
+  done
+  restore_self_update_origin
+}
 @test 'set-debug' {
   ZINIT+=(DEBUG 'true')
   run +zi-log -n '{dbg} message'
