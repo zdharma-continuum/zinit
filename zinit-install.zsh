@@ -357,9 +357,10 @@ builtin source "${ZINIT[BIN_DIR]}/zinit-side.zsh" || {
     (
         if [[ $site = */releases ]] {
             local tag_version=${ICE[ver]}
-            if [[ -z $tag_version ]]; then
+            if [[ -z $tag_version || $tag_version == *'*'* ]]; then
                 local url="https://$site/latest"
-                tag_version="$({.zinit-download-file-stdout $url || .zinit-download-file-stdout $url 1;} 2>/dev/null | command grep -i -m 1 -o 'href=./'$user'/'$plugin'/releases/tag/[^"]\+')"
+                [[ -n $tag_version ]] && url="https://$site?q=$tag_version"
+                tag_version="$({.zinit-download-file-stdout "$url" || .zinit-download-file-stdout "$url" 1;} 2>/dev/null | command grep -i -m 1 -o 'href=./'$user'/'$plugin'/releases/tag/[^"]\+')"
                 tag_version=${tag_version##*/}
             fi
             local url=$site/expanded_assets/$tag_version
@@ -1475,6 +1476,10 @@ builtin source "${ZINIT[BIN_DIR]}/zinit-side.zsh" || {
         local releases_url=https://github.com/$user/$plugin/releases/latest
         tag_version="$( { .zinit-download-file-stdout $releases_url || .zinit-download-file-stdout $releases_url 1; } 2>/dev/null | command grep -m1 -o 'href=./'$user'/'$plugin'/releases/tag/[^"]\+' )"
       fi
+      tag_version=${tag_version##*/}
+    elif [[ $tag_version == *'*'* ]]; then
+      local releases_url="https://github.com/$user/$plugin/releases?q=$tag_version"
+      tag_version="$( { .zinit-download-file-stdout "$releases_url" || .zinit-download-file-stdout "$releases_url" 1; } 2>/dev/null | command grep -i -m1 -o 'href=./'$user'/'$plugin'/releases/tag/[^"]\+' )"
       tag_version=${tag_version##*/}
     fi
     local url=https://github.com/$user/$plugin/releases/expanded_assets/$tag_version
