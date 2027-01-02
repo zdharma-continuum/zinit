@@ -1,3 +1,11 @@
+## [3.17.2](https://github.com/zdharma-continuum/zinit/compare/v3.17.1...v3.17.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* restore compdef after loading a command plugin with atinit'!…' ([523ab81](https://github.com/zdharma-continuum/zinit/commit/523ab810adb5f3ac55b9ffa10d29bca226819cf1))
+* restore light mode for `zinit light` ([b980cad](https://github.com/zdharma-continuum/zinit/commit/b980cadce36919d272cc1b39386c76a8b08d00e5))
+
 ## [3.17.1](https://github.com/zdharma-continuum/zinit/compare/v3.17.0...v3.17.1) (2026-10-10)
 
 

@@ -20,11 +20,14 @@
   local cli="$ZBIN/akamai"; assert "$cli" is_executable
   run "$cli" --version; assert $state equals 0
 }
-@test 'alacritty' { # Run your GitHub alacrittyions locally
+@test 'alacritty' { # A GPU-accelerated terminal emulator, shipped as a macOS app
   [[ $OSTYPE =~ 'linux*' ]] && skip "Alacritty test skipped on $os_type"
-  run zinit for @alacritty/alacritty; assert $state equals 0
-  local alacritty="$ZBIN/alacritty"; assert "$alacritty" is_executable
-  run "$alacritty" --version; assert $state equals 0
+  zinit default-ice --quiet --clear # The app moves to ~/Applications, so lbin'!' finds no binary.
+  local app="$HOME/Applications/Alacritty.app"
+  command rm -rf "$app"
+  run zinit from'gh-r' for @alacritty/alacritty; assert $state equals 0
+  assert "$app" is_dir
+  run "$app/Contents/MacOS/alacritty" --version; assert $state equals 0
 }
 @test 'alist' { # A file list program that supports multiple storage, powered by Gin and React
   run zinit lbin'!* -> alist' for @alistgo/alist; assert $state equals 0
@@ -885,6 +888,54 @@
   # Verify the binary was re-extracted and linked
   assert "$bat" is_executable
   run "$bat" --version; assert $state equals 0
+}
+@test 'ghostty::dmg' { # The dmg is mounted, its app copied to ~/Applications, and a link left in the plugin dir
+  [[ $OSTYPE =~ 'darwin*' ]] || skip "on $os_type"
+  zinit default-ice --quiet --clear
+  local app="$HOME/Applications/Ghostty.app" plugin_dir="${ZINIT[PLUGINS_DIR]}/ghostty---dmg"
+  command rm -rf "$app"
+  run zinit from"gh-r" id-as'ghostty/dmg' light-mode null for bpick'*dmg' ghostty-org/ghostty
+  assert $state equals 0
+  assert $output contains 'Installed'
+  assert "$app" is_dir
+  assert "$plugin_dir/Ghostty.app" is_link
+  local link="$plugin_dir/Ghostty.app"; assert "${link:A}" same_as "${app:A}"
+  # The volume `Applications' symlink is skipped and the image is detached.
+  [[ -e $plugin_dir/Applications || -L $plugin_dir/Applications ]] && fail 'Applications link copied from the dmg'
+  run command mount; assert $output does_not_contain 'zinit-dmg'
+  run "$app/Contents/MacOS/ghostty" --version; assert $state equals 0
+}
+@test 'ghostty::zip' { # A zipped app is installed to ~/Applications, and an update replaces it
+  [[ $OSTYPE =~ 'darwin*' ]] || skip "on $os_type"
+  zinit default-ice --quiet --clear
+  local app="$HOME/Applications/Ghostty.app" plugin_dir="${ZINIT[PLUGINS_DIR]}/ghostty---zip"
+  command rm -rf "$app"
+  run zinit from"gh-r" id-as'ghostty/zip' light-mode null for bpick'*universal.zip' ghostty-org/ghostty
+  assert $state equals 0
+  assert "$app" is_dir
+  assert "$plugin_dir/Ghostty.app" is_link
+  run "$app/Contents/MacOS/ghostty" --version; assert $state equals 0
+
+  # The old link lands in ._backup, so the update treats the app as managed and replaces it.
+  echo "/fake/old/release" >! "$plugin_dir/._zinit/is_release"
+  run zinit update ghostty/zip
+  assert $state equals 0
+  assert $output does_not_contain 'not managed by zinit'
+  assert "$plugin_dir/Ghostty.app" is_link
+  run "$app/Contents/MacOS/ghostty" --version; assert $state equals 0
+}
+@test 'ghostty::unmanaged' { # An app in ~/Applications that zinit did not install is kept
+  [[ $OSTYPE =~ 'darwin*' ]] || skip "on $os_type"
+  zinit default-ice --quiet --clear
+  local app="$HOME/Applications/Ghostty.app" plugin_dir="${ZINIT[PLUGINS_DIR]}/ghostty---unmanaged"
+  command rm -rf "$app"; command mkdir -p "$app"
+  run zinit from"gh-r" id-as'ghostty/unmanaged' light-mode null for bpick'*universal.zip' ghostty-org/ghostty
+  assert $state equals 0
+  assert $output contains 'not managed by zinit'
+  [[ -e $app/Contents ]] && fail "$app was overwritten"
+  [[ -L $plugin_dir/Ghostty.app ]] && fail 'Ghostty.app was moved out of the plugin dir'
+  assert "$plugin_dir/Ghostty.app/Contents/MacOS/ghostty" is_executable
+  command rm -rf "$app"
 }
 
 #=============

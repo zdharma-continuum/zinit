@@ -13,6 +13,9 @@ TAGS
 TODO*
 \#*
 doc/zsdoc/data
+doc/zsdoc/html
+doc/zsdoc/man
+doc/zsdoc/zsdoc.pdf
 other
 site*/
 tags

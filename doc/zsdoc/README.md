@@ -1,22 +1,24 @@
 # Code documentation
 
-Here is `Asciidoc` code documentation generated using [Zshelldoc](https://github.com/zdharma-continuum/zshelldoc). There
-are `4` Zinit's source files, the main one is [zinit.zsh](zinit.zsh.adoc). The documentation lists all functions,
-interactions between them, their comments and features used.
+[Zshelldoc](https://github.com/zdharma-continuum/zshelldoc) generates these documents from the source files of Zinit. Each
+function has an entry with its arguments, results, options, callees and callers.
 
-Github allows to directly view `Asciidoc` documents:
+- [zsdoc.adoc](zsdoc.adoc) - all files, with an alphabetical index of the functions
+- [zinit.zsh](zinit.zsh.adoc) - always loaded, in `.zshrc`
+- [zinit-side.zsh](zinit-side.zsh.adoc) - common functions, loaded by the install and autoload files
+- [zinit-install.zsh](zinit-install.zsh.adoc) - functions that install a plugin or snippet
+- [zinit-autoload.zsh](zinit-autoload.zsh.adoc) - functions behind commands that you run by hand, such as `zinit update`
+- [zinit-additional.zsh](zinit-additional.zsh.adoc) - less common features, such as services and the `subst` ice
 
-- [zinit.zsh](zinit.zsh.adoc) – always loaded, in `.zshrc`
-  ([pdf](https://zdharma-continuum.github.io/zinit/wiki/zinit.zsh))
-- [zinit-side.zsh](zinit-side.zsh.adoc) – common functions, loaded by `*-install` and `*-autoload` scripts
-  ([pdf](https://zdharma-continuum.github.io/zinit/wiki/zinit-side.zsh))
-- [zinit-install.zsh](zinit-install.zsh.adoc) – functions used only when installing a plugin or snippet
-  ([pdf](https://zdharma-continuum.github.io/zinit/wiki/zinit-install.zsh))
-- [zinit-autoload.zsh](zinit-autoload.zsh.adoc) – functions used only in interactive `Zinit` invocations
-  ([pdf](https://zdharma-continuum.github.io/zinit/wiki/zinit-autoload.zsh/))
+## HTML pages, man pages and PDF
 
-# PDFs, man pages, etc.
+This command needs Docker. From the root of the repo, run:
 
-Formats other than `Asciidoc` can be produced by using provided Makefile. For example, issuing `make pdf` will create
-and populate a new directory `pdf` (requires `asciidoctor`, install with `gem install asciidoctor-pdf --pre`).
-`make man` will create man pages (requires package `asciidoc`, uses its command `a2x`, which is quite slow).
+```zsh
+make doc/container DOC_OPTS='--html --man --pdf'
+```
+
+It writes the pages to `html` and `man` in this directory, and the PDF to `zsdoc.pdf`. Git ignores all three.
+
+To build one format, pass only its option. `make doc` takes the same `DOC_OPTS` without Docker. It then needs zshelldoc,
+Asciidoctor and, for the PDF, Asciidoctor PDF.

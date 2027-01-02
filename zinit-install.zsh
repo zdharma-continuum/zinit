@@ -1728,15 +1728,21 @@ ziextract() {
         ((#i)*.dmg)
             →zinit-extract() {
                 local prog
-                for prog ( hdiutil cp ) { →zinit-check $prog "$file" || return 1; }
+                for prog ( diskutil cp ) { →zinit-check $prog "$file" || return 1; }
 
                 integer retval
-                local attached_vol="$( command hdiutil attach "$file" | \
-                           command tail -n1 | command cut -f 3 )"
+                local mnt="$(command mktemp -d "${TMPDIR:-/tmp}/zinit-dmg.XXXXXX")" || return 1
+                # `hdiutil attach' is deprecated; older macOS lacks `diskutil image'.
+                command diskutil image attach --readOnly --nobrowse --mountPoint "$mnt" "$file" &>/dev/null || \
+                    command hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mnt" "$file" &>/dev/null || \
+                    { command rmdir "$mnt"; return 1; }
 
-                command cp -Rf ${attached_vol:-${TMPDIR:-/tmp}/acb321GEF}/*(D) .
+                # Skip volume metadata (dotfiles) and the `Applications' symlink.
+                local -a items=( "$mnt"/*(N^@) )
+                (( ${#items} )) && command cp -Rf "${items[@]}" .
                 retval=$?
-                command hdiutil detach $attached_vol
+                command diskutil eject "$mnt" &>/dev/null
+                command rmdir "$mnt" 2>/dev/null
 
                 if (( retval )) {
                     +zi-log "{info}[{pre}ziextract{info}]{error} Error:{msg} problem occurred when attempted to copy the files" \
@@ -1851,6 +1857,23 @@ ziextract() {
         REPLY="${${execs[1]:h}:h}/${execs[1]:t}"
     } else {
         REPLY="${execs[1]}"
+    }
+
+    # Install app bundles where macOS expects them and keep a link in place.
+    if [[ $OSTYPE == darwin* ]] {
+        local app dest apps_dir=$HOME/Applications
+        local -a prev
+        for app ( *.app(N/^@) ) {
+            dest=$apps_dir/$app
+            prev=( ._backup/$app(N@:A) )
+            if [[ -e $dest && $dest:A != $prev[1] ]] {
+                +zi-log "{info}[{pre}ziextract{info}]{warn} Warning:{msg} {file}$dest{msg} exists and is not managed by zinit, keeping {obj}$app{msg} in place.{rst}"
+                continue
+            }
+            if command mkdir -p $apps_dir && command rm -rf $dest && command mv -f $app $dest && command ln -s $dest $app; then
+                (( OPTS[opt_-q,--quiet] )) || +zi-log "{info}[{pre}ziextract{info}]{rst} Installed {obj}$app{rst} to {file}$apps_dir{rst}."
+            fi
+        }
     }
     return 0
 } # ]]]
