@@ -836,7 +836,7 @@ builtin source "${ZINIT[BIN_DIR]}/zinit-side.zsh" || {
     integer first=1
     for k ( $commands ) {
         unset "_comps[$k]"
-        (( quiet )) || builtin print -Prn "${${first:#1}:+, }${ZINIT[col-info]}$k%f%b"
+        (( quiet )) || builtin print -Prn -- "${${first:#1}:+, }${ZINIT[col-info]}$k%f%b"
         first=0
     }
     (( quiet || first )) || builtin print
